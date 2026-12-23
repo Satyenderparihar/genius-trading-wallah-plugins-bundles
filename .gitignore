@@ -1,12 +1,14 @@
-# OS & Editor
+__pycache__/
+*.py[cod]
+*$py.class
 .DS_Store
 Thumbs.db
-.vscode/
-.idea/
-
-# Dependencies & Logs
-node_modules/
-__pycache__/
-*.pyc
+*.tmp
+*.bak
 *.log
 .env
+.env.*
+!.env.example
+node_modules/
+.venv/
+venv/
