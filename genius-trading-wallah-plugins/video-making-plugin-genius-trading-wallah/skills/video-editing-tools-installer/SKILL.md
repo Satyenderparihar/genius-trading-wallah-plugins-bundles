@@ -42,11 +42,27 @@ Immediately after the user selects or enters a topic, call `ask_question` to ask
 - `10 min` (Full-length documentary / masterclass)
 *(Plus `Other` in the popup so the user can manually type any custom time like `90 sec`, `4 min`, or `15 min`.)*
 
-### Step C: Full Autonomous Execution
-Once Topic and Duration are selected, lock all parameters and automatically execute:
-1. Generate a high-retention, word-timed script tailored to the chosen topic & exact duration.
-2. Run audio/voiceover generation (`edge-tts` / `gTTS` / custom voiceover) + `faster-whisper` word-level alignment (`timeline.json`).
-3. Build/update Remotion Mode A / Mode B scenes, apply captions inside safe zones, mix audio (`-14 LUFS`, `-18dB` ducking), render to `out/`, and run `qc_check.py`.
+### Step C: Auto-Ask Language, Aspect Ratio & Audio Source via Popup (`ask_question`)
+Immediately ask the remaining production parameters via `ask_question` popups (skipping any parameter already specified by the user):
+1. **Language Popup**:
+   - `Hinglish` (Recommended for Indian tech/viral content)
+   - `Hindi` (Pure Devanagari Hindi)
+   - `English` (Global English)
+   - `Mixed` (Bilingual Hindi + English)
+2. **Aspect Ratio / Format Popup**:
+   - `9:16 Reels / Shorts (1080x1920)`
+   - `16:9 YouTube (1920x1080)`
+3. **Audio / Voiceover Source Popup**:
+   - `Edge-TTS (Free Neural)`
+   - `Cartesia Sonic-3 (Cloned Voice)`
+   - `gTTS (Simple Hindi)`
+   - `Custom Recorded Audio (assets/voiceover/)`
+
+### Step D: Full Autonomous Execution
+Once Topic, Duration, Language, Aspect Ratio, and Audio Source are selected, lock all parameters and automatically execute:
+1. Generate a high-retention, word-timed script tailored to the chosen topic, language & exact duration.
+2. Run audio/voiceover generation using the selected provider (`edge-tts` / `cartesia` / `gTTS` / custom audio) + `faster-whisper` word-level alignment (`timeline.json`).
+3. Build/update Remotion Mode A / Mode B scenes for the chosen aspect ratio, apply captions inside safe zones, mix audio (`-14 LUFS`, `-18dB` ducking), render to `out/`, and run `qc_check.py`.
 
 ---
 
