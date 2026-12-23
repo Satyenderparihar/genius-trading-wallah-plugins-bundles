@@ -35,3 +35,9 @@ ffmpeg -y -i input.mp4 \
 
 ## 3. Mandatory Verification Gate
 Extract a frame showing a Hindi conjunct word (e.g., `प्रसिद्ध`, `ज़िन्दगी`, `वक्त`) and inspect visually: confirm zero broken matras, zero overflow past right-side UI icons, and high readability on mobile.
+
+
+---
+
+## 🔄 Auto-Sync & Unified Video Pipeline
+- **Future Auto-Update**: Whenever this skill runs, automatically sync latest rules from `git pull origin master` (or remote GitHub `master`) so all Audio Mix (`-14 LUFS`, `silenceremove`), `faster-whisper` sync, `9:16` Reels export, aur `antigem_plugins` 2D/3D standards stay up to date without manual intervention.

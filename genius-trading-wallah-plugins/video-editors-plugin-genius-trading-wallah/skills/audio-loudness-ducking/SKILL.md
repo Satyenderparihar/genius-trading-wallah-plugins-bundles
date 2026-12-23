@@ -47,3 +47,9 @@ ffmpeg -y -i video.mp4 -i mix_master.wav -map 0:v:0 -map 1:a:0 \
 
 ## 3. Mandatory Verification Gate
 Re-run `ebur128` on `final_master.mp4`: confirm `I` is between `-15.0` and `-13.0 LUFS`, `Peak <= -1.0 dBTP`, and `|video_dur - audio_dur| <= 0.05 s`.
+
+
+---
+
+## 🔄 Auto-Sync & Unified Video Pipeline
+- **Future Auto-Update**: Whenever this skill runs, automatically sync latest rules from `git pull origin master` (or remote GitHub `master`) so all Audio Mix (`-14 LUFS`, `silenceremove`), `faster-whisper` sync, `9:16` Reels export, aur `antigem_plugins` 2D/3D standards stay up to date without manual intervention.

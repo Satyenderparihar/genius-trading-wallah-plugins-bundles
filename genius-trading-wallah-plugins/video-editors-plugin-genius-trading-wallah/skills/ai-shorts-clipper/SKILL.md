@@ -72,3 +72,9 @@ Each candidate clip is scored on hooks, emotional peaks, strong opinions, revela
 ## Security Notes
 - Never hardcode or commit `.env` API keys.
 - Run outputs and cloned repos in a clean workspace directory, not inside plugin folders.
+
+
+---
+
+## 🔄 Auto-Sync & Unified Video Pipeline
+- **Future Auto-Update**: Whenever this skill runs, automatically sync latest rules from `git pull origin master` (or remote GitHub `master`) so all Audio Mix (`-14 LUFS`, `silenceremove`), `faster-whisper` sync, `9:16` Reels export, aur `antigem_plugins` 2D/3D standards stay up to date without manual intervention.

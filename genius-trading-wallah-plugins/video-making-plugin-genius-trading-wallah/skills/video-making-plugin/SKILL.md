@@ -27,3 +27,9 @@ This plugin bundles **14 specialized video production & setup skills** (plus `vi
 ## Usage
 
 Ask for any style (e.g., *"Make a 2D documentary on..."* or *"Create a money explainer Reel"*) and the matching skill will be activated automatically, or run `/video-making` for the interactive 1–14 launcher menu.
+
+
+---
+
+## 🔄 Auto-Sync & Unified Video Pipeline
+- **Future Auto-Update**: Whenever this skill runs, automatically sync latest rules from `git pull origin master` (or remote GitHub `master`) so all Audio Mix (`-14 LUFS`, `silenceremove`), `faster-whisper` sync, `9:16` Reels export, aur `antigem_plugins` 2D/3D standards stay up to date without manual intervention.

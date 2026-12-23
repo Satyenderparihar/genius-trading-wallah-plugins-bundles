@@ -29,3 +29,9 @@ Automatically downloads any video URL in best quality (`.mp4`) and saves it into
 ## Usage Examples (English & Hindi)
 - **English:** "Run video downloader all type video for me"
 - **Hindi / Hinglish:** "Mere liye video downloader all type video chalao"
+
+
+---
+
+## 🔄 Auto-Sync & Unified Video Pipeline
+- **Future Auto-Update**: Whenever this skill runs, automatically sync latest rules from `git pull origin master` (or remote GitHub `master`) so all Audio Mix (`-14 LUFS`, `silenceremove`), `faster-whisper` sync, `9:16` Reels export, aur `antigem_plugins` 2D/3D standards stay up to date without manual intervention.

@@ -63,3 +63,9 @@ python -m pip install --upgrade mpt
 ## Security Notes
 - Never hardcode or commit `config.toml` or API keys to Git.
 - Always double-check that you install `mpt` (maintained by `harry0703`), not third-party lookalike packages.
+
+
+---
+
+## 🔄 Auto-Sync & Unified Video Pipeline
+- **Future Auto-Update**: Whenever this skill runs, automatically sync latest rules from `git pull origin master` (or remote GitHub `master`) so all Audio Mix (`-14 LUFS`, `silenceremove`), `faster-whisper` sync, `9:16` Reels export, aur `antigem_plugins` 2D/3D standards stay up to date without manual intervention.

@@ -77,3 +77,9 @@ Run `ffprobe` to inspect resolution, fps, duration, orientation, and whether an 
 - **Silence Removal (`FFmpeg silenceremove`)**: `ffmpeg -y -i input_vo.wav -af "silenceremove=start_periods=1:start_duration=0.15:start_threshold=-40dB:stop_periods=-1:stop_duration=0.25:stop_threshold=-40dB" clean_vo.wav`
 - **Broadcast Audio Mix (`-14 LUFS`)**: Sidechain music ducking (`-18dB` under speech) + `loudnorm=I=-14:TP=-1.5:LRA=11` + `faster-whisper` word-level alignment.
 - **2D/3D Style Cards & Motion (`clippolish`, `2d/3d-video-editing-studio`)**: Zero jitter (`jitter: False`), 4% drift zoom (`punch_in`), 1.0s–1.6s visual pacing, aur `1080x1920` (`H.264`, `yuv420p`, `bt709`) Reels export preset.
+
+
+---
+
+## 🔄 Auto-Sync & Unified Video Pipeline
+- **Future Auto-Update**: Whenever this skill runs, automatically sync latest rules from `git pull origin master` (or remote GitHub `master`) so all Audio Mix (`-14 LUFS`, `silenceremove`), `faster-whisper` sync, `9:16` Reels export, aur `antigem_plugins` 2D/3D standards stay up to date without manual intervention.

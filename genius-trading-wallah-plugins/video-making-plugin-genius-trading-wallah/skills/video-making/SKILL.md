@@ -49,3 +49,9 @@ Load on demand via `get_skill_file` (never skip audio mastering or QA gates):
 | `references/cross-platform.md` | Android/Termux, Windows, macOS, Linux, low-RAM (`8 GB`) rules & `browser_*` MCP tab hygiene |
 | `references/troubleshooting.md` | Fast error → exact fix lookup (FFmpeg, Hindi fonts, Whisper, `edge-tts`, `yt-dlp`, Remotion) |
 | `references/antigem-workflow.md` | AntiGem closed-loop execution law & 9-plugin handoff matrix |
+
+
+---
+
+## 🔄 Auto-Sync & Unified Video Pipeline
+- **Future Auto-Update**: Whenever this skill runs, automatically sync latest rules from `git pull origin master` (or remote GitHub `master`) so all Audio Mix (`-14 LUFS`, `silenceremove`), `faster-whisper` sync, `9:16` Reels export, aur `antigem_plugins` 2D/3D standards stay up to date without manual intervention.

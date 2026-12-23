@@ -34,3 +34,9 @@ Use `-maxrate <video_kbps>k -bufsize <2*video_kbps>k` or 2-pass libx264 when an 
 ## 3. Mandatory Verification Gate
 - Run `ffprobe` to verify `codec_name=h264`, `pix_fmt=yuv420p`, `codec_name=aac`, and duration matches original (`<= 0.05 s`).
 - Report original size → compressed size + percentage saved + clickable `file:///` link.
+
+
+---
+
+## 🔄 Auto-Sync & Unified Video Pipeline
+- **Future Auto-Update**: Whenever this skill runs, automatically sync latest rules from `git pull origin master` (or remote GitHub `master`) so all Audio Mix (`-14 LUFS`, `silenceremove`), `faster-whisper` sync, `9:16` Reels export, aur `antigem_plugins` 2D/3D standards stay up to date without manual intervention.

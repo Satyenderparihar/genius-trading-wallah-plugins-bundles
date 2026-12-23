@@ -48,3 +48,9 @@ ffmpeg -y -i voiceover_edge_raw.mp3 \
 ## Usage Examples (English & Hindi)
 - **English:** "Run voiceover master for me"
 - **Hindi / Hinglish:** "Mere liye voiceover master chalao"
+
+
+---
+
+## 🔄 Auto-Sync & Unified Video Pipeline
+- **Future Auto-Update**: Whenever this skill runs, automatically sync latest rules from `git pull origin master` (or remote GitHub `master`) so all Audio Mix (`-14 LUFS`, `silenceremove`), `faster-whisper` sync, `9:16` Reels export, aur `antigem_plugins` 2D/3D standards stay up to date without manual intervention.
