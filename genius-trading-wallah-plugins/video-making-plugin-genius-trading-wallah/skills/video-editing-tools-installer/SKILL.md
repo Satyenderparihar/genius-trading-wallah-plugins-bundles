@@ -8,7 +8,27 @@ Automated Hybrid Tech Video Editing Pipeline, 13-Stage Universal Video Engine v6
 
 ## 1. Core Master Setup Guide
 ### 1.1 Step 1: Core Tools Installation & Environment Verification
-Download & Setup Tools: Download and set up all essential tools and dependencies required for professional AI video editing, including FFmpeg, Remotion, Faster-Whisper, and yt-dlp. Check existing installations first and install only missing tools. Verify setups and output `DONE` upon completion.
+#### 1.1.1 Universal Video Tools & Display Fonts Installer (`font-installer`)
+This section covers the setup and installation details for essential CLI tools, transcription/TTS engines, and the curated display fonts collection used across the production pipeline.
+- **Core CLI Tools & Engines**:
+  - `FFmpeg & FFprobe` — Audio/video encoding, decoding, normalization, and frame extraction.
+  - `yt-dlp` — Media ingestion and downloader utility.
+  - `Faster-Whisper` — High-performance word-level speech transcription (CPU `int8` optimized).
+  - `Edge-TTS & gTTS` — Multi-lingual text-to-speech fallback engines for Hindi, Hinglish, and English audio generation.
+- **Curated 32 Display Fonts Collection & Directory Architecture**:
+  The installer automatically deploys 32 curated display fonts categorized into target script directories inside `assets/fonts/`:
+  - `assets/fonts/hindi_devanagari/` (12 Fonts: Rozha One, Poppins, Yatra One, Kalam, Gotu, Rajdhani, Mukta, Shrikhand, Amita, Cambay, Modak, Eczar)
+  - `assets/fonts/english_display/` (15 Fonts: Montserrat, Inter, Playfair Display, Roboto Mono, Anton, Bebas Neue, Oswald, Syne, Space Grotesk, Clash Display, Integral CF, Kanit, Outfit, Lexend, Archivo Black)
+  - `assets/fonts/nepali/` (5 Fonts: Biryani, Sagarmatha, Mukta Nepali, Sarala, Karma)
+- **Quick Installation Instructions**:
+  - **macOS / Linux / Android-Termux**: Run `bash scripts/install_fonts.sh` to download and link all 32 display font TTF/OTF files into user font directories (`~/.local/share/fonts` or `~/Library/Fonts`).
+  - **Windows PowerShell**: Execute `powershell -ExecutionPolicy Bypass -File .\scripts\install_fonts.ps1` to auto-register fonts in `C:\Windows\Fonts` and user registry hives.
+- **Cross-Platform & Troubleshooting Reference**:
+  - **Font Cache Refresh**: On Linux/Termux, run `fc-cache -fv` after installation to update system font registers.
+  - **Permission Elevation**: Run PowerShell as Administrator if Windows system-wide font registration is blocked by UAC policies.
+  - **Remotion Font Binding**: Import fonts via `@remotion/google-fonts` or load local font files using static asset loaders in Remotion compositions for fallback rendering stability.
+
+Download & Setup Tools: Download and set up all essential tools and dependencies required for professional AI video editing, including FFmpeg, Remotion, Faster-Whisper, and yt-dlp. Check existing installations first and install only missing tools. Verify setups and output `DONE` upon completion. If all tools and installations are verified and complete, output `'DONE'`.
 
 Check if the following tools are installed. If any are missing, install them automatically (using `winget` on Windows, `brew` on macOS, or `pip` for Python packages):
 - Node.js (LTS) & npm
@@ -251,6 +271,11 @@ End-to-end automation extends to content distribution across YouTube, Instagram 
 - **API-Based Upload Pipelines**: Dispatches finalized video files and thumbnails using YouTube Data API v3 and Meta Graph API integrations.
 - **Automated QC & Archive Sync**: Verifies upload status, archives raw assets, and logs deployment metrics across all target channels.
 
+### 4.4 Automated Trending YouTube/Instagram Style Extraction & Motion Graphics Cloning
+To ensure edits stay aligned with modern viral presentation standards, the system dynamically analyzes top-performing trending videos across YouTube and Instagram to extract their visual and audio design patterns.
+- **Automated Visual & Audio DNA Scraping**: Automatically query and parse top-trending video metadata, visual keyframes, caption density, and motion graphic curves from targeted YouTube shorts and Instagram reels using automated media pipelines.
+- **Dynamic Blueprint Integration (Stage 1 & Stage 2)**: Extract typography styles, color palettes, transition velocities, and visual interrupt cadences, feeding these attributes directly into `Reference_Style_Blueprint.json` (Stage 1) and `Script_Synced_Storyboard.json` (Stage 2) for real-time motion graphics synthesis.
+
 ---
 
 ## 5. AI Agent Swarm & Automated Quality Assurance Architecture
@@ -379,15 +404,16 @@ Users can supply raw reference video links, local asset paths, or detailed struc
   },
   "stage_0_interactive_intake_ask_once": {
     "enabled": true,
-    "strict_rule": "Ask this single, concise checklist ONLY if the required files/inputs are not already attached in the first message. Ask ONCE only. Never ask again after the user responds.",
+    "strict_rule": "MANDATORY PREREQUISITE: The AI agent MUST ALWAYS begin by interactively asking the user via a comprehensive checklist with interactive selection controls covering all parameters (1. Video Topic & Script, 2. Language Preference, 3. Format / Aspect Ratio, 4. Voiceover Preference, 5. Additional Custom Assets & Style Instructions) clearly in a single message before starting audio generation or executing the rendering pipeline.",
+    "raw_topic_auto_research_rule": "If the user provides only a brief raw topic, automatically research and search the web for that topic, synthesize a comprehensive topic breakdown, generate an ultra-detailed script, ask the user to specify their desired target duration, and then proceed with video generation.",
     "questions_to_ask_in_one_message": [
-      "1. Raw Video: Kya aapke paas raw video hai? (Agar haan, toh file/path dein; agar nahi, toh 'NO' likhein)",
-      "2. Reference Video: Kis video jaisa editing/motion-graphics style chahiye? (File/path dein)",
-      "3. Script / Topic: Aapki video script kya hai? (Text ya file dein — Devanagari/Hinglish/English)",
-      "4. Voiceover / Assets: Kya koi alag voiceover, screenshots, clips ya logo PNG add karna hai? (Optional — warna AI auto-handle karega)",
-      "5. Format: 16:9 YouTube (1920x1080) ya 9:16 Reels/Shorts (1080x1920)?"
+      "1. Video Topic & Script: Aapki video script ya main topic kya hai? (Text or file path)",
+      "2. Language Preference [Interactive Selection: Hinglish | Hindi | English | Mixed]: Select preferred language",
+      "3. Format / Aspect Ratio [Interactive Selection: 16:9 YouTube (1920x1080) | 9:16 Reels/Shorts (1080x1920)]: Select target format",
+      "4. Voiceover Preference [Interactive Selection: Edge TTS | gTTS | Custom Recorded Audio]: Select audio source",
+      "5. Additional Custom Assets & Style Instructions: Screenshots, logos, B-roll, specific brand colors ya custom CTA keywords (e.g. LINK/AI) provide karna chahte hain?"
     ],
-    "auto_start_trigger": "As soon as the user responds—even if optional fields are skipped—immediately lock defaults and execute Stage 0.5 through Stage 8 autonomously."
+    "auto_start_trigger": "As soon as the user responds with choices, immediately lock settings and execute Stage 0.5 through Stage 8 autonomously."
   },
   "stage_0_5_env_and_tool_health_check": {
     "checks": [
