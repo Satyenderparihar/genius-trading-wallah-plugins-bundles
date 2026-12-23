@@ -8,3 +8,7 @@
 
 ## 1.1.0 (2026-12-23)
 - Added separate `skills/get-shit-done-workflow` skill alongside `skills/headroom-token-saver` (each tool & skill in its own separate subfolder).
+
+## 1.2.0 (2026-12-23)
+- Added `gravitas-security-skills/` in its own separate subfolder + all 10 individual skill folders inside `skills/`.
+- Updated plugin display name to `GTW · Token Saver, GSD Workflow & Security Reliability`.

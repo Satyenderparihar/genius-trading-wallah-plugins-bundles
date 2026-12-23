@@ -1,18 +1,22 @@
-// GTW Token Saved & Headroom Compression Studio — AntiGem MCP Worker (v1.0.0)
+// GTW · Token Saver, GSD Workflow & Security Reliability — AntiGem MCP Worker (v1.2.0)
 // Pure sandbox-safe ES module for AntiGem WebView runtime.
 
 const PLUGIN_ID = 'token-saved-plugin-genius-trading-wallah';
-const PLUGIN_VERSION = '1.1.0';
-const SKILLS = ['headroom-token-saver', 'get-shit-done-workflow'];
+const PLUGIN_VERSION = '1.2.0';
+const SKILLS = ["headroom-token-saver", "get-shit-done-workflow", "accidental-data-loss-prevention", "gravitas", "gravitas-highstakes", "gravitas-python", "gravitas-typescript", "managing-python-dependencies", "reverse-engineer-anything", "review-agent", "security-best-practices", "security-threat-model"];
 
 async function handleTool(tool, args) {
   switch (tool) {
     case 'gtw_token_saved_status':
       return {
         plugin: PLUGIN_ID,
+        name: "GTW \u00b7 Token Saver, GSD Workflow & Security Reliability",
         version: PLUGIN_VERSION,
-        engine: 'headroom (local LLM context & tool-output compression)',
-        sources: { headroom: 'headroom/', get_shit_done: 'get-shit-done/' },
+        sources: {
+          headroom: 'headroom/',
+          get_shit_done: 'get-shit-done/',
+          gravitas_security_skills: 'gravitas-security-skills/'
+        },
         skills: SKILLS,
         status: 'ready'
       };

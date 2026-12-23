@@ -8,9 +8,9 @@ Add this repository in **AntiGem → Settings → Custom AntiGem Plugins → Rep
 Satyenderparihar/genius-trading-wallah-plugins
 ```
 
-All **11 plugins**, **89 skills**, and **56 live MCP tools** follow the official AntiGem v3 specification (`manifest_version: 3`, `skills/<name>.md` native entry points, sandbox-safe `worker.js`, bespoke SVG + 256×256 PNG icons) **while keeping full `skills/<name>/SKILL.md` compatibility** for Claude Code and Antigravity.
+All **11 plugins**, **99 skills**, and **56 live MCP tools** follow the official AntiGem v3 specification (`manifest_version: 3`, `skills/<name>.md` native entry points, sandbox-safe `worker.js`, bespoke SVG + 256×256 PNG icons) **while keeping full `skills/<name>/SKILL.md` compatibility** for Claude Code and Antigravity.
 
-## Included Plugins (11 Plugins · 89 Skills · 56 Live MCP Tools)
+## Included Plugins (11 Plugins · 99 Skills · 56 Live MCP Tools)
 
 | Icon | Plugin | Version | Skills | MCP Tools | Bundled Media | Description |
 | :---: | :--- | :---: | :---: | :---: | :--- | :--- |
@@ -24,7 +24,7 @@ All **11 plugins**, **89 skills**, and **56 live MCP tools** follow the official
 | <img src="image-making-plugin-genius-trading-wallah/icon.svg" width="28" height="28" alt="image-making-plugin-genius-trading-wallah" /> | [**GTW · Image, Poster, Cover & Thumbnail Studio**](image-making-plugin-genius-trading-wallah/) (`image-making-plugin-genius-trading-wallah`) | `v1.6.0` | 5 | `5` | — | 5 AI image & visual design skills + 5 live MCP tools: canvas specs, WCAG contrast ratio checker, structured poster/thumbnail/cover prompt builder, mobile thumbnail copy & Devanagari linter, and img-to-script workflows. |
 | <img src="skill-creator-repair-installer-plugin/icon.svg" width="28" height="28" alt="skill-creator-repair-installer-plugin" /> | [**GTW · Skill & Plugin Creator Toolkit**](skill-creator-repair-installer-plugin/) (`skill-creator-repair-installer-plugin`) | `v1.3.0` | 11 | `6` | — | 11 developer toolkit skills + 6 live MCP tools: create, validate manifests/frontmatter, scaffold plugins, repair, deduplicate, convert skills to MCP schemas, bump semver, cross-platform test, release, and 1-click install AntiGem & Antigravity skills and plugins. |
 | <img src="instagram-plugin-genius-trading-wallah/icon.svg" width="28" height="28" alt="instagram-plugin-genius-trading-wallah" /> | [**GTW · Instagram Automation & OpenReply Studio**](instagram-plugin-genius-trading-wallah/) (`instagram-plugin-genius-trading-wallah`) | `v1.0.0` | 1 | `1` | — | Instagram comment-to-DM automation plugin powered by OpenReply (self-hosted Next.js + Prisma + worker app) and AntiGem skill/MCP helper. |
-| <img src="token-saved-plugin-genius-trading-wallah/icon.svg" width="28" height="28" alt="token-saved-plugin-genius-trading-wallah" /> | [**GTW · Token Saved & Headroom Compression Studio**](token-saved-plugin-genius-trading-wallah/) (`token-saved-plugin-genius-trading-wallah`) | `v1.1.0` | 2 | `1` | — | 2 token-saving & context-engineering skills in separate folders: Headroom local compression (headroom/) and Get Shit Done spec-driven workflow (get-shit-done/). |
+| <img src="token-saved-plugin-genius-trading-wallah/icon.svg" width="28" height="28" alt="token-saved-plugin-genius-trading-wallah" /> | [**GTW · Token Saver, GSD Workflow & Security Reliability**](token-saved-plugin-genius-trading-wallah/) (`token-saved-plugin-genius-trading-wallah`) | `v1.2.0` | 12 | `1` | — | 12 AI coding optimization, reliability & security skills in separate folders: Headroom local token compression (headroom/), Get Shit Done spec-driven workflow (get-shit-done/), and 10 Gravitas & Security skills (gravitas-security-skills/). |
 
 ## Dual Compatibility & Verification
 

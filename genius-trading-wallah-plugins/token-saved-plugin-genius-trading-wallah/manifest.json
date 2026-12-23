@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
   "id": "token-saved-plugin-genius-trading-wallah",
-  "name": "GTW \u00b7 Token Saved & Headroom Compression Studio",
-  "version": "1.1.0",
-  "description": "2 token-saving & context-engineering skills in separate folders: Headroom local compression (headroom/) and Get Shit Done spec-driven workflow (get-shit-done/).",
+  "name": "GTW \u00b7 Token Saver, GSD Workflow & Security Reliability",
+  "version": "1.2.0",
+  "description": "12 AI coding optimization, reliability & security skills in separate folders: Headroom local token compression (headroom/), Get Shit Done spec-driven workflow (get-shit-done/), and 10 Gravitas & Security skills (gravitas-security-skills/).",
   "author": "Genius Trading Wallah (Satyenderparihar)",
   "homepage": "https://github.com/Satyenderparihar/genius-trading-wallah-plugins-bundles",
   "icon": "icon.svg",
@@ -17,7 +17,10 @@
     "headroom",
     "gsd",
     "get-shit-done",
-    "context-engineering",
+    "gravitas",
+    "security",
+    "code-review",
+    "reverse-engineering",
     "genius-trading-wallah"
   ],
   "background": {
