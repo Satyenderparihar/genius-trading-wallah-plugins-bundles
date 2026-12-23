@@ -15,11 +15,15 @@ This section covers the setup and installation details for essential CLI tools, 
   - `yt-dlp` — Media ingestion and downloader utility.
   - `Faster-Whisper` — High-performance word-level speech transcription (CPU `int8` optimized).
   - `Edge-TTS & gTTS` — Multi-lingual text-to-speech fallback engines for Hindi, Hinglish, and English audio generation.
-- **Curated 32 Display Fonts Collection & Directory Architecture**:
-  The installer automatically deploys 32 curated display fonts categorized into target script directories inside `assets/fonts/`:
-  - `assets/fonts/hindi_devanagari/` (12 Fonts: Rozha One, Poppins, Yatra One, Kalam, Gotu, Rajdhani, Mukta, Shrikhand, Amita, Cambay, Modak, Eczar)
-  - `assets/fonts/english_display/` (15 Fonts: Montserrat, Inter, Playfair Display, Roboto Mono, Anton, Bebas Neue, Oswald, Syne, Space Grotesk, Clash Display, Integral CF, Kanit, Outfit, Lexend, Archivo Black)
-  - `assets/fonts/nepali/` (5 Fonts: Biryani, Sagarmatha, Mukta Nepali, Sarala, Karma)
+- **Curated Display Fonts Collection & Directory Architecture**:
+  - **Hindi / Devanagari Fonts (8)**: Baloo 2 (Bold, ExtraBold), Khand (Bold), Kruti Dev 501 (Bold), Noto Sans Devanagari (Bold, VF), Noto Serif Devanagari (VF), Yatra One (Regular).
+  - **English Display Fonts (19)**: Anton (Regular), Aquawax (Black), Classic Tomato, Inter (SemiBold, Display Black, Display ExtraBold), Liberation Sans (Bold), Lora (Bold), Manrope (Bold, SemiBold), Merriweather (Bold), Metropolis (Bold), Montserrat (Bold, ExtraBold), Noto Serif (Regular), Patrick Hand (Regular), Playfair Display (Bold), Space Mono (Bold), The Godfather.
+  - **Nepali Fonts (5)**: Biryani (Heavy Display Sans), Sagarmatha (Traditional Nepali Title), Mukta Nepali (Clean Reader), Sarala (Modern Geometric Devanagari), Karma (Elegant Literary Serif).
+  - **FONT SANITIZATION NOTE**: `core/kinetic_text.py` automatically calls `sanitize_scene_text()` to clean script text before mapping characters to font render engines, stripping unsupported special symbols to completely prevent tofu glyphs (`□`) in rendered video frames.
+  - The installer automatically deploys the curated display fonts categorized into target script directories inside `assets/fonts/`:
+    - `assets/fonts/hindi_devanagari/` (8 Fonts: `Baloo2-Bold.ttf`, `Baloo2-ExtraBold.ttf`, `Khand-Bold.ttf`, `Kruti Dev 501 Bold.ttf`, `NotoSansDevanagari-Bold.ttf`, `NotoSansDevanagari-VF.ttf`, `NotoSerifDevanagari-VF.ttf`, `YatraOne-Regular.ttf`)
+    - `assets/fonts/english_display/` (19 Fonts: `Anton-Regular.ttf`, `Aquawax-Black.ttf`, `Classic tomato.ttf`, `Inter-SemiBold.ttf`, `InterDisplay-Black.otf`, `InterDisplay-ExtraBold.otf`, `LiberationSans-Bold.ttf`, `Lora-Bold.ttf`, `Manrope-Bold.ttf`, `Manrope-SemiBold.ttf`, `Merriweather-Bold.ttf`, `Metropolis-Bold.otf`, `Montserrat-Bold.ttf`, `Montserrat-ExtraBold.ttf`, `NotoSerif-Regular.ttf`, `PatrickHand-Regular.ttf`, `PlayfairDisplay-Bold.ttf`, `SpaceMono-Bold.ttf`, `TheGodfather.TTF`)
+    - `assets/fonts/nepali/` (5 Fonts: `Biryani`, `Sagarmatha`, `Mukta Nepali`, `Sarala`, `Karma`)
 - **Quick Installation Instructions**:
   - **macOS / Linux / Android-Termux**: Run `bash scripts/install_fonts.sh` to download and link all 32 display font TTF/OTF files into user font directories (`~/.local/share/fonts` or `~/Library/Fonts`).
   - **Windows PowerShell**: Execute `powershell -ExecutionPolicy Bypass -File .\scripts\install_fonts.ps1` to auto-register fonts in `C:\Windows\Fonts` and user registry hives.
