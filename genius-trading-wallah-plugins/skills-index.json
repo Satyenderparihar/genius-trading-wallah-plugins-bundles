@@ -1,5 +1,5 @@
 {
-  "total": 88,
+  "total": 89,
   "skills": [
     {
       "id": "ai-token-saved-with-headroom",
@@ -696,6 +696,14 @@
       "plugin": "instagram-plugin-genius-trading-wallah",
       "antigem_path": "instagram-plugin-genius-trading-wallah/skills/openreply-instagram-dm.md",
       "path": "instagram-plugin-genius-trading-wallah/skills/openreply-instagram-dm/SKILL.md"
+    },
+    {
+      "id": "get-shit-done-workflow",
+      "name": "get-shit-done-workflow",
+      "description": "Run spec-driven, phase-based development with context engineering and verification using Get Shit Done (GSD) for AI coding agents.",
+      "plugin": "token-saved-plugin-genius-trading-wallah",
+      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/get-shit-done-workflow.md",
+      "path": "token-saved-plugin-genius-trading-wallah/skills/get-shit-done-workflow/SKILL.md"
     },
     {
       "id": "headroom-token-saver",

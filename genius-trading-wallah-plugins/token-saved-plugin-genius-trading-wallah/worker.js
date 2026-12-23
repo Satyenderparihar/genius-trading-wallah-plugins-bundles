@@ -2,8 +2,8 @@
 // Pure sandbox-safe ES module for AntiGem WebView runtime.
 
 const PLUGIN_ID = 'token-saved-plugin-genius-trading-wallah';
-const PLUGIN_VERSION = '1.0.0';
-const SKILLS = ['headroom-token-saver'];
+const PLUGIN_VERSION = '1.1.0';
+const SKILLS = ['headroom-token-saver', 'get-shit-done-workflow'];
 
 async function handleTool(tool, args) {
   switch (tool) {
@@ -12,7 +12,7 @@ async function handleTool(tool, args) {
         plugin: PLUGIN_ID,
         version: PLUGIN_VERSION,
         engine: 'headroom (local LLM context & tool-output compression)',
-        source_path: 'headroom/',
+        sources: { headroom: 'headroom/', get_shit_done: 'get-shit-done/' },
         skills: SKILLS,
         status: 'ready'
       };

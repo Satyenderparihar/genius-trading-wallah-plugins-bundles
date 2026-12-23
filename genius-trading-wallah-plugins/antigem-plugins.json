@@ -165,15 +165,15 @@
       "path": "token-saved-plugin-genius-trading-wallah",
       "id": "token-saved-plugin-genius-trading-wallah",
       "name": "GTW · Token Saved & Headroom Compression Studio",
-      "version": "1.0.0",
-      "description": "Token compression plugin powered by Headroom: locally compresses AI agent tool outputs, logs, RAG chunks, files, and conversation history before reaching the LLM.",
+      "version": "1.1.0",
+      "description": "2 token-saving & context-engineering skills in separate folders: Headroom local compression (headroom/) and Get Shit Done spec-driven workflow (get-shit-done/).",
       "icon": "icon.svg",
       "category": "productivity",
       "tags": [
         "tokens",
         "compression",
         "headroom",
-        "llm",
+        "gsd",
         "context"
       ]
     }

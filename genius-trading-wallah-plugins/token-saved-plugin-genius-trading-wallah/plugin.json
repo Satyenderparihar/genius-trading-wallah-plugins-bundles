@@ -2,17 +2,18 @@
   "id": "token-saved-plugin-genius-trading-wallah",
   "name": "token-saved-plugin-genius-trading-wallah",
   "displayName": "GTW \u00b7 Token Saved & Headroom Compression Studio",
-  "version": "1.0.0",
-  "description": "Token compression plugin powered by Headroom: locally compresses AI agent tool outputs, logs, RAG chunks, files, and conversation history before reaching the LLM.",
+  "version": "1.1.0",
+  "description": "2 token-saving & context-engineering skills in separate folders: Headroom local compression (headroom/) and Get Shit Done spec-driven workflow (get-shit-done/).",
   "author": "Genius Trading Wallah (Satyenderparihar)",
   "repository": "https://github.com/Satyenderparihar/genius-trading-wallah-plugins-bundles",
   "homepage": "https://github.com/Satyenderparihar/genius-trading-wallah-plugins-bundles",
   "icon": "icon.svg",
   "skills": [
-    "skills/headroom-token-saver"
+    "skills/headroom-token-saver",
+    "skills/get-shit-done-workflow"
   ],
   "suggestedPrompts": [
     "Set up Headroom local compression proxy to save LLM tokens",
-    "Compress verbose logs and tool outputs while keeping errors, paths, and numbers intact"
+    "Run a spec-driven multi-phase coding workflow using Get Shit Done (GSD)"
   ]
 }
