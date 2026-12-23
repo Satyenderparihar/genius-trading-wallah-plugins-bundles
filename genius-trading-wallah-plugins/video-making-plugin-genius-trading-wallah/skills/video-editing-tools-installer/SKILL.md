@@ -6,6 +6,50 @@ description: Master Production Playbook & Skill Rulebook (SKILL.md) for Automate
 # Master Production Playbook & Skill Rulebook (SKILL.md)
 Automated Hybrid Tech Video Editing Pipeline, 13-Stage Universal Video Engine v6.0 & Autonomous Production Framework
 
+## 0. Post-DONE Interactive Automation Protocol (MANDATORY)
+As soon as Step 1 tool verification outputs `DONE` (all core tools verified), the agent MUST **automatically** launch the interactive popup workflow using `ask_question` without waiting for the user to prompt again:
+
+### Step A: Auto-Suggest 20 Topics via Popup (`ask_question`)
+Call `ask_question` with **20 trending, high-retention video topics** (plus the built-in `Other` option for custom topics):
+1. Top 5 Free AI Tools for Students & Creators in 2026
+2. How AI Agents Automate Video Editing End-to-End
+3. 5 Hidden Smartphone Tricks Nobody Talks About
+4. Dark Psychology Behind Viral Short-Form Hooks
+5. How to Build a Faceless YouTube Channel with AI
+6. 10x Productivity Workflow Using Local AI Tools
+7. Why Most New Creators Fail in Their First 30 Days
+8. AI Coding Assistants Compared: Speed vs Accuracy
+9. How Algorithms Decide Which Reel Goes Viral
+10. 5 Free Open-Source Alternatives to Paid Software
+11. The Future of Autonomous AI Swarms in Daily Work
+12. How to Turn Any Article or Link into a Documentary Video
+13. Trading Psychology: Why 90% Traders Lose Money
+14. Secret Sound Design Tricks That Double Watch Time
+15. How to Clone Any Viral Editing Style Automatically
+16. 5 Automation Scripts That Save 10 Hours Every Week
+17. Inside a 13-Stage Autonomous Video Production Engine
+18. How to Record Studio-Quality Voiceovers at Home
+19. AI vs Human Editors: Where Each Wins in 2026
+20. Complete Beginner Guide to Motion Graphics with Code
+*(Plus `Other` in the popup so the user can type any custom topic.)*
+
+### Step B: Auto-Ask Script Duration via Popup (`ask_question`)
+Immediately after the user selects or enters a topic, call `ask_question` to ask for the target script duration:
+- `30 sec` (Ultra-short hook Reel/Short)
+- `60 sec` (Standard YouTube Short / Instagram Reel)
+- `3 min` (Focused explainer / mini-documentary)
+- `5 min` (Deep-dive YouTube tutorial / breakdown)
+- `10 min` (Full-length documentary / masterclass)
+*(Plus `Other` in the popup so the user can manually type any custom time like `90 sec`, `4 min`, or `15 min`.)*
+
+### Step C: Full Autonomous Execution
+Once Topic and Duration are selected, lock all parameters and automatically execute:
+1. Generate a high-retention, word-timed script tailored to the chosen topic & exact duration.
+2. Run audio/voiceover generation (`edge-tts` / `gTTS` / custom voiceover) + `faster-whisper` word-level alignment (`timeline.json`).
+3. Build/update Remotion Mode A / Mode B scenes, apply captions inside safe zones, mix audio (`-14 LUFS`, `-18dB` ducking), render to `out/`, and run `qc_check.py`.
+
+---
+
 ## 1. Core Master Setup Guide
 ### 1.1 Step 1: Core Tools Installation & Environment Verification
 #### 1.1.1 Universal Video Tools & Display Fonts Installer (`font-installer`)
@@ -20,19 +64,6 @@ This section covers the setup and installation details for essential CLI tools, 
   - **English Display Fonts (19)**: Anton (Regular), Aquawax (Black), Classic Tomato, Inter (SemiBold, Display Black, Display ExtraBold), Liberation Sans (Bold), Lora (Bold), Manrope (Bold, SemiBold), Merriweather (Bold), Metropolis (Bold), Montserrat (Bold, ExtraBold), Noto Serif (Regular), Patrick Hand (Regular), Playfair Display (Bold), Space Mono (Bold), The Godfather.
   - **Nepali Fonts (5)**: Biryani (Heavy Display Sans), Sagarmatha (Traditional Nepali Title), Mukta Nepali (Clean Reader), Sarala (Modern Geometric Devanagari), Karma (Elegant Literary Serif).
   - **FONT SANITIZATION NOTE**: `core/kinetic_text.py` automatically calls `sanitize_scene_text()` to clean script text before mapping characters to font render engines, stripping unsupported special symbols to completely prevent tofu glyphs (`□`) in rendered video frames.
-  - The installer automatically deploys the curated display fonts categorized into target script directories inside `assets/fonts/`:
-    - `assets/fonts/hindi_devanagari/` (8 Fonts: `Baloo2-Bold.ttf`, `Baloo2-ExtraBold.ttf`, `Khand-Bold.ttf`, `Kruti Dev 501 Bold.ttf`, `NotoSansDevanagari-Bold.ttf`, `NotoSansDevanagari-VF.ttf`, `NotoSerifDevanagari-VF.ttf`, `YatraOne-Regular.ttf`)
-    - `assets/fonts/english_display/` (19 Fonts: `Anton-Regular.ttf`, `Aquawax-Black.ttf`, `Classic tomato.ttf`, `Inter-SemiBold.ttf`, `InterDisplay-Black.otf`, `InterDisplay-ExtraBold.otf`, `LiberationSans-Bold.ttf`, `Lora-Bold.ttf`, `Manrope-Bold.ttf`, `Manrope-SemiBold.ttf`, `Merriweather-Bold.ttf`, `Metropolis-Bold.otf`, `Montserrat-Bold.ttf`, `Montserrat-ExtraBold.ttf`, `NotoSerif-Regular.ttf`, `PatrickHand-Regular.ttf`, `PlayfairDisplay-Bold.ttf`, `SpaceMono-Bold.ttf`, `TheGodfather.TTF`)
-    - `assets/fonts/nepali/` (5 Fonts: `Biryani`, `Sagarmatha`, `Mukta Nepali`, `Sarala`, `Karma`)
-- **Quick Installation Instructions**:
-  - **macOS / Linux / Android-Termux**: Run `bash scripts/install_fonts.sh` to download and link all 32 display font TTF/OTF files into user font directories (`~/.local/share/fonts` or `~/Library/Fonts`).
-  - **Windows PowerShell**: Execute `powershell -ExecutionPolicy Bypass -File .\scripts\install_fonts.ps1` to auto-register fonts in `C:\Windows\Fonts` and user registry hives.
-- **Cross-Platform & Troubleshooting Reference**:
-  - **Font Cache Refresh**: On Linux/Termux, run `fc-cache -fv` after installation to update system font registers.
-  - **Permission Elevation**: Run PowerShell as Administrator if Windows system-wide font registration is blocked by UAC policies.
-  - **Remotion Font Binding**: Import fonts via `@remotion/google-fonts` or load local font files using static asset loaders in Remotion compositions for fallback rendering stability.
-
-Download & Setup Tools: Download and set up all essential tools and dependencies required for professional AI video editing, including FFmpeg, Remotion, Faster-Whisper, and yt-dlp. Check existing installations first and install only missing tools. Verify setups and output `DONE` upon completion. If all tools and installations are verified and complete, output `'DONE'`.
 
 Check if the following tools are installed. If any are missing, install them automatically (using `winget` on Windows, `brew` on macOS, or `pip` for Python packages):
 - Node.js (LTS) & npm
@@ -42,625 +73,48 @@ Check if the following tools are installed. If any are missing, install them aut
 - yt-dlp (`pip install -U yt-dlp`)
 - Faster-Whisper (`pip install faster-whisper`)
 
-Verify each tool by printing its version before moving to Step 2.
+Verify each tool by printing its version before moving to Step 2. Output `DONE` when verified, then immediately trigger **Section 0 (Post-DONE Interactive Automation Protocol)**.
 
 ### 1.2 Step 2: Workspace Architecture & Directory Structure
-Create the following folders in the current workspace root:
-- `assets/voiceover/` (Put `.mp3` or `.wav` voiceover files here)
-- `assets/screen-recordings/` (Put `.mp4` screen recordings here)
-- `assets/cutouts/` (Put 6–8 transparent PNG presenter poses here: `pointing.png`, `thinking.png`, `surprised.png`, `smiling.png`, `thumbs_up.png`, `warning.png`)
-- `assets/sfx/` (Put `whoosh.mp3`, `pop.mp3`, `click.mp3`, `stamp_thud.mp3`, `scoreboard_flip.mp3`, `bass_riser.mp3`)
-- `assets/broll/` (Optional B-roll clips)
-- `skills/hybrid-tech-video-edit/` (Stores the editing rulebook `SKILL.md`)
-- `scripts/` (Python automation & transcription scripts)
-- `remotion-studio/` (Main Remotion video engine)
-- `out/` (Final rendered `.mp4` videos)
+Create the following folders in the active workspace root:
+- `assets/voiceover/`
+- `assets/screen-recordings/`
+- `assets/cutouts/`
+- `assets/sfx/`
+- `assets/broll/`
+- `skills/hybrid-tech-video-edit/`
+- `scripts/`
+- `remotion-studio/`
+- `out/`
 
 ### 1.3 Step 3: Editing Style Rulebook (`skills/hybrid-tech-video-edit/SKILL.md`)
-Create `skills/hybrid-tech-video-edit/SKILL.md` with the following exact rules so future editing prompts automatically follow this dual-mode style:
 - **Core Rule**: Never mix light (Mode A) and dark (Mode B) themes inside the same frame. Always use clean slide or masked transitions between modes.
-- **Mode A (Monochrome Editorial Motion Graphics)** — Use for hooks, intros, concept explanations, workflow diagrams, and outros:
-  - Palette: Studio off-white background (`#F4F4F6` to `#FFFFFF`) with soft horizon gradient, deep charcoal text (`#111111`), muted grey giant background keywords (`#D8D8DC`), selective brand icon colors.
-  - 3-Layer Typography: Giant low-opacity uppercase sans-serif background word + bold condensed foreground (Inter Black / Montserrat ExtraBold) + italic serif connectors (Playfair Display Italic).
-  - Components: 3D rounded glossy app icon tiles (`border-radius: 24px`, spring damping: 12, stiffness: 180), schematic timeline tracks (MG, V1, A1), workflow node diagrams (Input -> AI -> Output), bottom-center word-level pill captions.
-- **Mode B (Gamified Tech-Documentary)** — Use for live tests, screen recordings, comparisons, data stats, and verdicts:
-  - Palette: Deep Navy Blue (`#0F172A` and `#13203E`), Warm Gold (`#F5C542`), Crisp White (`#FFFFFF`), Alert Red (`#DC2626`).
-  - Typography: Bold uppercase Montserrat ExtraBold headers + JetBrains Mono for timers, source pills, and ticket metadata.
-  - Components:
-    - `CutoutPresenter`: Transparent PNG presenter sliding into lower corner with drop shadow and spring physics synced to voiceover tone.
-    - `MiniScoreboardHUD`: Persistent top-right compact HUD (`SIDE A | 0 - 0 | SIDE B`).
-    - `FullScoreboardFlip`: Full-screen 3D flip-card scoreboard between rounds.
-    - `BriefTicketCard`: Round-opening ticket (`ROUND X / N`) with barcode accent and typewriter text.
-    - `SurgicalScreenZoom`: Smooth 2D/3D camera zoom on screen recordings with `#F5C542` bounding boxes, underline highlights, corner source pills (`OUR TEST`), and timer badges (`~37 SEC`).
-    - `ComparisonProof`: Glowing gold vertical before/after wipe slider + macro zoom loupe box.
-    - `VerdictStamp`: Angled rubber-stamp slam (`PASS / SEND TO CLIENT` in gold/navy or `FAIL / HUMAN NEEDED` in `#DC2626`).
-    - `ProgressChecklist`: Top numbered progress bar (`01` to `05`) and animated takeaway checklist.
-- **Pacing, Readability & SFX Rules**:
-  - Trigger a visual change every 1.5 to 3.5 seconds. Never leave a screen recording static for more than 4 seconds.
-  - Apply 55–70% dark vignette + subtle Gaussian blur behind text/cards over video.
-  - Max 2 UI overlays on screen at once.
-  - Mandatory SFX sync: `whoosh` (transitions/cards), `pop`/`click` (icons/highlights/ticks), `stamp_thud` (verdicts), `scoreboard_flip` (score updates), `bass_riser` (big reveals).
+- **Mode A (Monochrome Editorial Motion Graphics)** — Hooks, intros, concept explanations, workflow diagrams, outros (`#F4F4F6` to `#FFFFFF`, `#111111` text, `#D8D8DC` background keywords).
+- **Mode B (Gamified Tech-Documentary)** — Live tests, screen recordings, comparisons, data stats, verdicts (`#0F172A` / `#13203E`, `#F5C542` gold, `#FFFFFF`, `#DC2626` alert red).
+- **Pacing, Readability & SFX Rules**: Visual change every 1.5–3.5s, 55–70% dark vignette behind text over video, max 2 UI overlays at once, mandatory SFX sync (`whoosh`, `pop`, `click`, `stamp_thud`, `scoreboard_flip`, `bass_riser`).
 
 ### 1.4 Step 4: Auto-Transcription & Alignment Pipeline (`scripts/transcribe.py`)
-Write a Python script `scripts/transcribe.py` using `faster-whisper` (`small` or `base` model with `compute_type="int8"` for low RAM usage on CPU) that:
-- Automatically finds the latest `.mp3` or `.wav` file inside `assets/voiceover/`.
-- Transcribes it with `word_timestamps=True`.
-- Exports a clean, Remotion-ready JSON file to `remotion-studio/src/data/timeline.json` containing:
-  - `fps`: 30
-  - `totalDurationInFrames`
-  - `words`: array of `{ word, startFrame, endFrame }`
-  - `scenes`: auto-chunked 2.5 to 4 second beats with default fields (`mode`, `component`, `cutoutPose`, `sfx`, `text`) ready for the AI agent to customize per video.
+- Uses `faster-whisper` (`small` or `base`, `compute_type="int8"`) to transcribe the latest `.mp3`/`.wav` in `assets/voiceover/` with `word_timestamps=True` and export `remotion-studio/src/data/timeline.json` (`fps: 30`, `totalDurationInFrames`, `words`, `scenes`).
 
 ### 1.5 Step 5: Remotion Studio Initialization & Modular Component Architecture
-Inside `remotion-studio/`:
-- Initialize a clean TypeScript Remotion project (`npx create-video@latest` or manual `package.json` with `remotion`, `@remotion/cli`, `@remotion/google-fonts`, `@remotion/transitions`, `react`, `react-dom`, `typescript`).
-- Configure `remotion.config.ts` with 8GB-RAM-safe defaults (`concurrency: 2`, `jpegQuality: 80`).
-- Create two ready-to-render compositions in `src/Root.tsx`:
-  - `YouTubeLong` (1920x1080, 30fps)
-  - `YouTubeShorts` (1080x1920, 30fps)
-- Build clean, reusable, zero-overlap React components in `src/components/`:
-  - Mode A: `ModeABackground.tsx`, `ThreeLayerTypography.tsx`, `GlossyIconTile.tsx`, `WorkflowNodes.tsx`, `PillCaptions.tsx`
-  - Mode B: `ModeBBackground.tsx`, `CutoutPresenter.tsx`, `MiniScoreboardHUD.tsx`, `FullScoreboardFlip.tsx`, `BriefTicketCard.tsx`, `SurgicalScreenZoom.tsx`, `ComparisonProof.tsx`, `VerdictStamp.tsx`, `ProgressChecklist.tsx`
-- Build `src/MainVideo.tsx` that dynamically reads `src/data/timeline.json`, plays the voiceover from `public/` (or symlinked `assets/`), syncs SFX cues, switches cleanly between Mode A and Mode B, and renders word-level captions.
+- TypeScript Remotion project in `remotion-studio/` with `remotion.config.ts` (`concurrency: 2`, `jpegQuality: 80`), `YouTubeLong` (`1920x1080`, 30fps) & `YouTubeShorts` (`1080x1920`, 30fps), Mode A & Mode B components, and `src/MainVideo.tsx`.
 
 ### 1.6 Step 6: Pipeline Verification & Workflow Standard Operating Procedure
-- Run a quick TypeScript check (`npx tsc --noEmit`) inside `remotion-studio/` to guarantee zero syntax or import errors.
-- Create a `README.md` in the workspace root explaining the 3-step daily workflow:
-  1. Drop voiceover into `assets/voiceover/` (and screen recordings/cutouts if any).
-  2. Run `python scripts/transcribe.py` to generate `timeline.json`.
-  3. Ask Antigravity: *"Read `skills/hybrid-tech-video-edit/SKILL.md` and `timeline.json`, map every scene to Mode A or Mode B, and render the final video to `out/final.mp4`."*
-- Print a clear summary of all created folders, files, and installed tool versions.
+- Run `npx tsc --noEmit` inside `remotion-studio/`, create `README.md`, and summarize all created folders, files, and tool versions.
 
 ---
 
-## 2. Autonomous Production Playbook & Operational Standards
-### 2.1 System Architecture & Environment Specifications
-- **Target System**: Windows HP Laptop (8GB RAM, 512GB SSD)
-- **Workspace Folder**: `C:\Users\Anil\Desktop\AI_Video_Studio`
-- **Supported Formats**: 9:16 Vertical Reels/Shorts (`1080×1920`) & 16:9 YouTube (`1920×1080`) @ 30fps
-- **Core Stack**: Remotion + React + TypeScript, Python 3.11+ (`.venv`), Faster-Whisper (`int8`), Edge TTS, FFmpeg
-- **Safety Flags**: `--concurrency=2 --crf=20` (falls back to `--concurrency=1` if memory spikes)
-
-### 2.2 Execution Workflow & Quick Start Operations
-1. **Create a Clean Workspace**: Make a new empty folder at `C:\Users\Anil\Desktop\AI_Video_Studio` and open it in Google Antigravity.
-2. **Run Prompt 1 (One Time Only)**: Paste the One-Time Auto-Install & Self-Learning Prompt below. Approve any Windows admin/UAC prompt if requested. Wait until Antigravity finishes installing tools, building its permanent `SKILL.md` library, and confirms `STUDIO READY`.
-3. **Create Videos Anytime with Prompt 2**: For every new video, open the same workspace, paste the Daily 1-Command Start Prompt, fill in your topic/format/language, and let the studio script, sync, edit, render, and QC-check the final MP4 automatically.
-4. **Teach New Styles (Optional)**: Use Prompt 3 whenever you want the agent to study a reference video or GitHub repo and save its style as a reusable skill file inside `skills/`.
-
-### 2.3 Master Operational Prompts
-#### Prompt 1: One-Time Auto-Install & Self-Learning Prompt
-Paste this entire prompt into Google Antigravity once inside your empty workspace to install every required tool, create reusable UI components, and build a permanent self-learning `SKILL.md` rulebook:
-
-```text
-You are an autonomous AI Video Engineering & Motion Graphics Agent running on a Windows HP laptop (8GB RAM, 512GB SSD). Your job is to transform this workspace (C:\Users\Anil\Desktop\AI_Video_Studio) into a permanent, self-contained, one-command Video Production Studio. Do NOT create any chai tapri story or single-topic template—build a reusable general-purpose system for any tech, AI, coding, explainer, documentary, or viral Shorts/Reels/YouTube topic.
-Phase 1: System Audit & Auto-Install All Required Tools
-Inspect what is already installed (node -v, npm -v, python --version, ffmpeg version, ffprobe -version, git --version).
-Install ONLY missing tools cleanly (prefer official Windows installers / winget where available; if Windows UAC/admin approval is required, pause and tell me clearly before continuing): Node.js LTS + npm, Python 3.11+ (create a local .venv inside this workspace so system Python stays clean), FFmpeg & FFprobe (verify they are accessible on PATH), Git.
-Inside this workspace, initialize a clean Remotion + React + TypeScript project following the current official Remotion documentation (do NOT hardcode stale version numbers). Also install useful lightweight packages: lucide-react (icons), @remotion/google-fonts (for crisp fonts like Montserrat, Inter, JetBrains Mono).
-Inside .venv, install Python libraries for automated audio, sync, and media prep: faster-whisper (word-level transcription & exact timestamp sync; use small or base CPU int8 model tuned for 8GB RAM), edge-tts (fallback clear Hindi/English AI voiceover generator when no recorded audio file is provided), yt-dlp (optional utility for authorized/royalty-free media workflows), pillow, numpy.
-For pure Hindi voiceovers, also install gTTS (pip install gTTS) to generate clean Hindi speech audio assets (gTTS(text=text, lang='hi')).
-Verify every installed binary and library with quick version/import checks. Log exact versions inside SETUP_REPORT.md.
-Phase 2: Self-Learn & Build Permanent SKILL.md Library
-Read current official documentation / README patterns for Remotion, Faster-Whisper, and FFmpeg (only from verified official sources—never invent fake package names or URLs). Then create a permanent, modular skill system inside this workspace so you automatically follow these rules on every future video without needing me to repeat them:
-Create folder skills/ and a master SKILL.md (plus .agent/rules/ or project instructions file if Antigravity reads it automatically) containing:
-skills/editing-brain.md (Retention & Pacing Rules):
-Instant hook in first 0.0s – 1.5s (zero empty top screen).
-Visual beat change every 2.0s – 3.0s (no static hold longer than 3.5s).
-Dynamic scene timing strictly driven by spoken keyword timestamps from timeline.json (never hardcoded guesses).
-Support both 9:16 (1080x1920 Shorts/Reels) and 16:9 (1920x1080 YouTube) compositions automatically.
-skills/captions-zero-bug.md (Clean Stylish Captions):
-Token-by token rendering: trim every word and place each word in its own element inside a flex container with explicit gap (14px vertical / 10px horizontal) so two words can NEVER stick or merge together.
-2–4 words per beat max, bold typography (Montserrat ExtraBold), subtle stroke/drop shadow, active keyword highlight in Warm Gold (#F5C542) or Neon Green (#22C55E).
-Dedicated safe zone so captions NEVER overlap main visuals, logos, faces, or platform UI buttons.
-skills/realistic-ui-kit.md (Reusable Motion-Graphics Components):
-Build clean, reusable React/CSS 3D components inside src/components/: Realistic Code IDE / Terminal window (syntax-highlighted live typing + error-to-fix animation), Clean Glass UI / Comparison / Pricing / Metric Counter cards, Browser / Web-App mockup & Tilted 3D Phone CTA comment-scroll mockup, Animated timeline progress bar, chapter callouts, and stamp/verdict badges, Top-stage logo display slot (loads real PNG/SVG logos from assets/logos/ cleanly without distortion), Subtle procedural SFX cue triggers (whoosh, pop, click, thud, rise).
-skills/hardware-8gb-safe.md (8GB RAM Protection):
-Use lightweight CSS 3D perspective + SVG + Canvas animations (avoid heavy WebGL shaders that freeze 8GB RAM).
-Always run npx tsc --noEmit before rendering.
-Always render with --concurrency=2 --crf=20 (and fall back to --concurrency=1 if memory spikes).
-Auto-generate lightweight procedural fallback .wav SFX cues via Python/FFmpeg inside assets/sfx/ so the pipeline never crashes when custom SFX files are missing.
-Phase 3: Build One-Command Automation Pipeline
-Create clean workspace folders and scripts:
-Folders: assets/voiceover/, assets/logos/, assets/broll/, assets/sfx/, projects/, pipeline/, out/
-pipeline/prepare_audio.py: Takes an input audio file (or generates one via edge-tts if only a script text is given), normalizes loudness with FFmpeg (loudnorm), trims awkward dead silences carefully, runs Faster-Whisper (int8, CPU-safe), and writes clean word-level timeline.json with zero merged tokens.
-pipeline/qc_check.py: Uses FFmpeg to extract 5 key verification frames (0.5s, 25%, 50%, 75%, end-2s) from any rendered MP4 so layout, safe zones, and caption spacing can be verified.
-```
-
-#### Prompt 2: Daily 1-Command Start Prompt (One Topic = Full Video)
-Once your studio reports `STUDIO READY`, paste this short prompt every time you want to produce a new video from scratch:
-
-```text
-Read SKILL.md, all files inside skills/, and WORKFLOW.md, then produce a complete finished video from scratch using our installed studio pipeline—zero shortcuts.
-TOPIC: [ENTER YOUR TOPIC — e.g., "Top 5 Free AI Tools for Students"]
-FORMAT: [9:16 Reel/Short OR 16:9 YouTube]
-LANGUAGE: [Hinglish / Hindi / English]
-TARGET LENGTH: [e.g., 45 seconds OR 5 minutes]
-VOICEOVER: [Auto-generate via edge-tts OR use file inside assets/voiceover/]
-CTA KEYWORD (optional): [e.g., AI / LINK / None]
-Execute the full pipeline end-to-end:
-Write a punchy, high-retention script tailored to the topic & length (natural spoken lines, numbers written in words for clear voiceover).
-Run pipeline/prepare_audio.py to generate/process voiceover, normalize loudness, and build word-level timeline.json.
-Create a dedicated folder projects/<topic-name>/ and build custom React/Remotion scenes using our src/components/ UI kit synced directly to timeline.json keyword timestamps (authentic logos/UI mockups, visual change every 2–3s, zero empty frames, zero static holds).
-Apply clean token-spaced captions strictly inside safe zones + SFX cues + seamless end cut (audio_end + 0.15s).
-Run npx tsc --noEmit and fix all errors.
-Render the final video to out/<topic-name>.mp4 with --concurrency=2 --crf=20 (8GB RAM safe).
-Run pipeline/qc_check.py to verify 5 preview frames, audio sync, duration, and zero merged captions. Fix any issue you catch and re-render only if needed.
-Report the final MP4 path, duration, caption/title ideas, and QC result.
-```
-
-#### Prompt 3: Optional Style-Learning Prompt
-Use this prompt whenever you want Antigravity to learn a new visual style from a reference video or GitHub repository and save it permanently inside your studio:
-
-```text
-Study the reference [paste GitHub URL or video path in assets/broll/], extract its core pacing, typography, color tokens, transitions, and layout rules, and save them as a new reusable skill file inside skills/<style-name>.md. Link it in SKILL.md so I can trigger it by name in future start prompts.
-```
-
-### 2.4 Hardware Protection, Stability & Pre-Flight Protocols
-Best practices for smooth renders:
-- **Windows Admin Permissions**: Approve any UAC pop-up if `winget` installs Node.js, Python, or FFmpeg during Phase 1.
-- **Voiceover Quality**: `edge-tts` is great for fast automated drafts; for the most natural voiceover, drop your recorded `.wav` or `.mp3` into `assets/voiceover/` and pass its filename in Prompt 2.
-- **Free Memory Before Rendering**: Close Chrome, CapCut, or Premiere Pro during final exports so `--concurrency=2` runs smoothly without memory spikes.
-
-### 2.5 Antigravity Agent Workflows & Tool Integrations
-Integrating Google Antigravity into your editing stack unlocks full end-to-end automation. Key specialized workflows and tool integrations include:
-- **Automated Voiceover & Audio Alignment**: Generate high-quality voiceovers via Edge TTS or Cartesia TTS and perform zero-gap word-level audio alignment using python scripts like `pipeline/prepare_audio.py` or `core/align.py`.
-- **Faster-Whisper Transcription Pipeline**: Extract precise word-level timestamps using `faster-whisper` (CPU-optimized with `int8` model) to automatically format Remotion-ready `timeline.json` files.
-- **FFmpeg & Remotion Integration**: Programmatically build, review, and export motion graphics using Remotion compositions coupled with FFmpeg for loudness normalization (`loudnorm`), audio ducking, and quality check frame extraction.
-- **Automated Scene & Asset Generation**: Connect directly to image generation models (such as Google Flow) to produce full-bleed scene backgrounds, isolated evidence cutouts with chroma keying (`core/key.py`), and rate-limited asset queues managed via `flow_guard.py`.
-
-### 2.6 Curated Stock Assets & Open-Source Resources
-Below is a curated list of popular free and open-source tools and stock assets suitable for integrating into your automated video editing pipeline:
-- **Audio Editing & Processing**: Audacity (audio cleanup & noise reduction), Tenacity, and Ocenaudio.
-- **Free Stock Video Footage**: Pexels Video, Pixabay Videos, and Coverr.
-- **Free Stock Images & Graphics**: Unsplash, Pexels, Pixabay, and Freepik.
-- **Royalty-Free Audio & SFX**: Pixabay Audio, FreeSound.org, and Incompetech.
-- **Open Source Video & Image Editors**: OBS Studio (screen recording), Blender, GIMP, and Kdenlive.
-
-### 2.7 Cloud Render Acceleration & Google Colab MCP Integration
-> **CRITICAL NOTE**: Always include the Google Colab MCP server integration for faster cloud rendering and to prevent local laptop overheating during export tasks.
-
-Connecting Google Antigravity to Google Colab via the official open-source `colab-mcp` server allows seamless remote cloud execution and GPU-accelerated rendering directly from your desktop interface:
-1. **Install Browser Automation MCP Plugin**: Ensure the Browser Automation MCP plugin is installed and active in your Antigravity environment to manage automated browser sessions and authentication flow.
-2. **Connect Official `colab-mcp` Server**: Add and configure the official open-source repository (`https://github.com/google-gemini/colab-mcp`) under your MCP configuration settings.
-3. **Select & Verify GPU Instance**: Launch a new runtime, set the hardware accelerator to **NVIDIA T4 GPU**, and verify system specs (15 GB VRAM, 12.7 GB System RAM, 112.6 GB Cloud Disk).
-4. **Troubleshooting & App-Restart Fix**: If the `colab-mcp` server or its 7 live tools do not immediately display under `Settings -> MCP Servers`, force-close and restart the Antigravity application once, then reopen and refresh the settings page.
-5. **Verify Live MCP Tools**: Confirm that all 7 live MCP tools are active and ready for remote code execution, file transfer, and render management.
-
----
-
-## 3. Post-Render Mastering & NLE Timeline Integration
-Follow this structured post-processing workflow to import rendered Remotion MP4 assets into Adobe Premiere Pro for final mastering, professional color grading, audio sweetening, and multi-platform publishing.
-
-### 3.1 NLE Asset Ingestion & Timeline Setup
-- **Import Rendered MP4 Files**: Drag the exported MP4 videos from the `out/` directory into the Premiere Pro Project Panel.
-- **Sequence Settings Matching**: Drag the main rendered clip onto the New Item icon to automatically match timeline frame rate (30fps) and sequence dimensions (`1920x1080` horizontal or `1080x1920` vertical).
-- **Track Organization**: Maintain strict timeline discipline by separating video layers: `V1` for base Remotion MP4 render, `V2` for custom B-roll/graphics, `A1` for main dialog audio, and `A2`/`A3` for sound effects and background music track stems.
-
-### 3.2 Color Grading & Lumetri Pipeline
-- **Lumetri Color Panel Adjustments**: Apply a subtle contrast curve, boost midtone clarity (+5 to +10), and adjust saturation (+5%) to make Mode A studio highlights and Mode B dark navy blues pop crisply.
-- **Adjustment Layers**: Create a top-level Adjustment Layer spanning the full sequence duration to apply global LUTs or color space corrections uniformly without altering raw video clips.
-
-### 3.3 Audio Processing, EQ & Dynamics
-
-#### 3.3.1 Automatic Silence Removal (`FFmpeg silenceremove`)
-- **Zero Dead-Air Law**: Har voiceover (`vo.mp3` / `vo.wav`) aur raw recording se unnecessary silence aur breathing gaps ko automatically trim karein:
-  ```bash
-  ffmpeg -y -i input_vo.wav -af "silenceremove=start_periods=1:start_duration=0.15:start_threshold=-40dB:stop_periods=-1:stop_duration=0.25:stop_threshold=-40dB" clean_vo.wav
-  ```
-- **0.000s Attack Sync**: Audio sample 0 must align with Video frame 0.
-
-#### 3.3.2 Multi-Provider Voice Synthesis & Word-Level Alignment
-- **Voice Providers (`core/voice.py`)**: `edge-tts` (`hi-IN-MadhurNeural`, `hi-IN-SwaraNeural`, `en-US-ChristopherNeural`), `cartesia` (`sonic-3`), aur `audio/vo.mp3` / `ElevenLabs`.
-- **Millisecond Word Alignment (`core/align.py`)**: `faster-whisper` (`int8` CPU) / `openai-whisper` / SRT / JSON alignment se har word ka exact millisecond timestamp extract karein taaki captions aur visual beats 100% sync rahein.
-
-#### 3.3.3 Broadcast Audio Mixing & Sidechain Music Ducking (`-14 LUFS`)
-- **Dynamic Sidechain Ducking**: Voiceover bolte waqt Background Music (BGM) automatically `-18dB` duck hona chahiye (`sidechaincompress` / envelope follower).
-- **SFX Layering**: `<project>/sfx/`, `audio/sfx_blocky/` (33 WAVs), aur `audio/sfx/` (12 curated risers/whooshes/pops) ko har scene transition aur emphasis beat par layer karein.
-- **Loudness Normalization (`-14 LUFS`)**:
-  ```bash
-  ffmpeg -y -i mixed_raw.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11" build/mix.wav
-  ```
-- **Essential Sound Panel Setup**: Tag dialog audio as Dialogue and apply Speech Clarity, Dynamics Compression, and Hard Limiter (`-1.5 dB` peak max).
-- **Parametric Equalizer Tuning**: Cut low-end rumble below `80Hz` and apply a subtle high-shelf boost around `3.5kHz` for crisp vocal presence.
-- **Audio Ducking**: Auto-duck background music track stems by `-18dB` whenever primary voiceover dialogue is active.
-
-### 3.4 Motion Overlays & Visual Refinement
-- **MOGRTs & Graphics Overlay**: Layer Motion Graphics Templates (MOGRTs), animated callouts, lower thirds, or high-resolution overlays directly over `V2`/`V3` tracks.
-- **Speed Ramping & Keyframing**: Use Time Remapping on secondary screen-recording inserts to add smooth speed ramps during prolonged UI demonstrations.
-
-### 3.5 Multi-Platform Export Specifications
-- **Export Profiles**: Send master timelines to Adobe Media Encoder for parallel queue rendering.
-- **YouTube 16:9**: H.264 / HEVC, Target Bitrate 25–35 Mbps, VBR 2-Pass, `1920x1080` @ 30fps, AAC Audio @ 320 kbps.
-- **Shorts / Reels 9:16**: H.264, Target Bitrate 15–20 Mbps, `1080x1920` @ 30fps, AAC Audio @ 320 kbps.
-
----
-
-## 4. Multi-Platform Distribution & Cloud Infrastructure
-### 4.1 Remote GPU Render Architecture
-To offload heavy H.264/HEVC encoding and multi-layer motion graphics rendering from local laptop hardware, the pipeline integrates with a Google Colab MCP (Model Context Protocol) server. This ensures cloud-accelerated rendering using NVIDIA T4/A100 GPUs while keeping local CPU/RAM utilization minimal.
-- **Environment Handshake**: The local orchestrator serializes the Remotion project state, dynamic `timeline.json`, and voiceover assets into a compressed payload.
-- **Cloud Execution Queue**: Commands are dispatched to the Colab runtime via remote procedure calls, triggering headless Remotion CLI execution (`npx remotion render`) utilizing NVENC GPU hardware acceleration.
-- **Artifact Sync & Verification**: Rendered MP4 binaries are automatically pushed back to local storage (`out/`) alongside automated cloud QC logs.
-
-### 4.2 Dynamic AI Keyframe & Thumbnail Engine
-High-CTR thumbnails are generated programmatically alongside the video render pipeline to maximize audience engagement across platforms.
-- **Visual Hook Extraction**: The script identifies peak emotional or visual beats from `timeline.json` based on structural scene markers.
-- **Dynamic Composition Overlay**: Combines presenter cutout PNGs, 3D glossy brand tiles, high-contrast text typography, and vibrant background gradients using dedicated Remotion still frames (`npx remotion still`).
-- **Multi-Variant Export**: Outputs `1280x720` (YouTube Landscape) and `1080x1920` (Vertical Cover) optimized PNGs ready for immediate publishing.
-
-### 4.3 Multi-Channel Metadata & Publishing Automation
-End-to-end automation extends to content distribution across YouTube, Instagram Reels, and TikTok.
-- **AI Metadata Synthesis**: Generates platform-tailored titles, keyword-rich descriptions, chapter timestamps, and viral tags directly from the transcript text.
-- **API-Based Upload Pipelines**: Dispatches finalized video files and thumbnails using YouTube Data API v3 and Meta Graph API integrations.
-- **Automated QC & Archive Sync**: Verifies upload status, archives raw assets, and logs deployment metrics across all target channels.
-
-### 4.4 Automated Trending YouTube/Instagram Style Extraction & Motion Graphics Cloning
-To ensure edits stay aligned with modern viral presentation standards, the system dynamically analyzes top-performing trending videos across YouTube and Instagram to extract their visual and audio design patterns.
-- **Automated Visual & Audio DNA Scraping**: Automatically query and parse top-trending video metadata, visual keyframes, caption density, and motion graphic curves from targeted YouTube shorts and Instagram reels using automated media pipelines.
-- **Dynamic Blueprint Integration (Stage 1 & Stage 2)**: Extract typography styles, color palettes, transition velocities, and visual interrupt cadences, feeding these attributes directly into `Reference_Style_Blueprint.json` (Stage 1) and `Script_Synced_Storyboard.json` (Stage 2) for real-time motion graphics synthesis.
-
----
-
-## 5. AI Agent Swarm & Automated Quality Assurance Architecture
-To enable fully autonomous, high-throughput video production, the system architecture employs a multi-agent AI swarm. This swarm decouples script conceptualization, media sourcing, code validation, and render execution into specialized, parallelized agent roles backed by automated self-healing loops.
-
-### 5.1 Multi-Agent Swarm Orchestration & Specialized Roles
-- **Script & Structure Agent**: Analyzes target topics, audience demographics, and retention dynamics to generate optimized spoken voiceover scripts, visual beat markers, and scene breakdown specifications.
-- **Asset Sourcing & Media Retrieval Agent**: Automatically queries royalty-free media APIs, generates procedural vector graphics, and extracts cutouts or B-roll assets based on timeline visual cues.
-- **Code Generation & Refinement Agent**: Synthesizes React and Remotion code structures, ensuring modular layout composition, theme compliance (Mode A/Mode B), and dynamic property bindings.
-- **Continuous Linting & Type Safety Agent**: Runs real-time static analysis (`npx tsc --noEmit`) and structural linting to capture type errors, missing components, or unformatted text tokens prior to compilation.
-
-### 5.2 Self-Healing Render Loops & Quality Check Pipelines
-- **Real-Time Exception Interception**: If compilation or rendering fails due to memory constraints or syntax issues, the QA orchestrator intercepts the error log and dispatches automated fix directives to the Code Generation Agent.
-- **Visual & Audio Verification Pipeline**: Keyframes extracted via `qc_check.py` are analyzed for text clipping, safe-zone violations, and caption overlaps, triggering immediate layout recalculations if anomalies are detected.
-- **Fallback & Adaptive Rendering Strategy**: In the event of system memory spikes during high-complexity compositions, the pipeline automatically reduces thread concurrency (dropping from `--concurrency=2` to `--concurrency=1`) to guarantee successful completion without hardware crashes.
-
----
-
-## 6. Advanced Cinematic Editing Techniques
-### 6.1 Bezier Keyframing & Velocity Ramping
-- **Remotion Spring-Physics Speed Ramps**: Utilize Custom Cubic Bezier curves and frame interpolation to map slow-motion highlights (`0.25x`) dynamically accelerating into high-speed transitions (`4.0x`) using `interpolate()` with spring physics for smooth velocity easing without visual stutter.
-- **Premiere Pro Optical Flow Velocity Easing**: Enable Optical Flow Time Interpolation on Time Remapping keyframes to generate synthetic intermediate frames, maintaining fluid 60fps motion playback during dramatic speed dips.
-
-### 6.2 Audio-Driven Multi-Cam Angle Synchronization
-- **Automated Multi-Angle Cutters**: Process multiple camera feeds synced via waveform alignment. Automate camera angle cuts based on speaker detection or voice intensity thresholds from audio transcript channels.
-- **Premiere Multi-Camera Target Sequences**: Sync wide, medium, and close-up angles into multi-cam target sequences with real-time audio track switching and automated J/L-cuts between active speakers.
-
-### 6.3 Acoustic Crossfading & Spectral Ducking
-- **Constant Power Equal-Loudness Crossfades**: Apply 3dB logarithmic constant power crossfades at scene changes to prevent audio dip artifacts or sudden volume spikes between mismatched acoustic clips.
-- **Sidechain Spectral Ducking**: Carve out specific dialogue frequencies (`1kHz - 4kHz`) from background music stems dynamically using sidechain multiband compression for transparent vocal clarity.
-
-### 6.4 Color Management & ACEScct Workflows
-- **ACEScct Workflow & Custom S-Curves**: Transform raw log footage into ACEScct color space. Sculpt contrast using custom RGB S-curves, preserving highlight details and maintaining rich shadow tones.
-- **Hue vs. Hue & Hue vs. Sat Isolation**: Isolate skin tones along the vector indicator line, boosting warm midtone saturation while selectively desaturating distracting background elements.
-
-### 6.5 Custom Shader Wipes & Dynamic Transitions
-- **Remotion Custom GLSL & Canvas Wipes**: Build high-performance directional motion blur wipes, directional zooms, and whip-pan transitions integrated directly with audio SFX triggers.
-- **Premiere Pro Adjustment Layer Transitions**: Create modular transition presets using Transform keyframes, Gaussian Blur, and Lens Distortion to execute seamless push-zooms and whip transitions.
-
----
-
-## 7. Neural Video Processing & Smart Reframing Systems
-Leverage cutting-edge neural networks and computer vision pipelines to fully automate aspect-ratio conversion, dialogue cleanup, semantic asset sourcing, and seamless jump-cut synthesis.
-
-### 7.1 Computer Vision Saliency & Dynamic Reframing
-- **Saliency & Pose Detection Tracking**: Utilize computer vision models (such as YOLOv8 and MediaPipe Face Mesh) to continuously calculate subject saliency centroids, dynamically reframing 16:9 landscape footage into 9:16 vertical compositions without losing focal subjects.
-- **Smooth Camera Pan Bounding Boxes**: Apply exponential moving average (EMA) smoothing to subject coordinate vectors to prevent erratic camera jitter during fast motion or multi-person dialogues.
-
-### 7.2 Neural Audio Restorative Filtering
-- **Deep Spectral Voice Isolation**: Process dialogue audio through neural separation models (Demucs / VoiceFixer) to isolate core vocal formants from complex background noise and environmental hums.
-- **Automated Room De-Reverb & De-Echo**: Estimate room impulse response (RIR) profiles to mathematically strip acoustic reflections, echo, and reverberation from untreated room recordings.
-- **Breath & Artifact Suppression**: Detect non-speech vocal artifacts (plosives, harsh sibilance, and breath pauses) using acoustic classifiers and apply dynamic spectral attenuate filters automatically.
-
-### 7.3 Transcript Vector Embedding & B-Roll Sourcing
-- **Vector Embedding Search**: Map transcript sentence chunks into dense vector spaces (CLIP / Text Embeddings) to query vector database stock asset libraries for contextual B-roll inserts.
-- **Automated Visual Cut Placement**: Align visual B-roll entrance timestamps directly with sentence emphasis nouns derived from Faster-Whisper alignment markers.
-
-### 7.4 Morph Cut Motion Synthesis & Jump-Cut Smoothing
-- **Morph Cut Motion Synthesis**: Apply deep optical flow warping across jump-cut seams to synthesize intermediate facial transitions, eliminating jarring head snaps between edited dialogue takes.
-
----
-
-## 8. Human Voice Capture & Acoustic Production Standards
-While AI voice synthesis offers rapid drafting capabilities, capturing genuine human voice recordings remains essential for establishing deep audience trust, emotional nuance, and original brand identity. This section outlines the setup and production practices for capturing organic audio free of synthetic text-to-speech artifacts.
-
-### 8.1 Acoustic Isolation & Transducer Standards
-- **Transducer Choice**: Utilize large-diaphragm dynamic microphones (e.g., Shure SM7B, Electro-Voice RE20) for untreated room environments to reject off-axis room reflections, or broad-frequency condenser microphones in acoustically isolated spaces.
-- **Acoustic Isolation**: Minimize standing waves and early reflections using dense acoustic absorption panels, bass traps, and reflection filters to maintain a clean sound print prior to digital processing.
-
-### 8.2 Preserving Natural Voice Dynamics & Cadence
-- **Avoiding Hyper-Truncation**: Resist aggressive silence-trimming algorithms that strip micro-pauses between sentences, preserving natural human pacing and speech rhythms.
-- **Organic Breath Retainment**: Rather than completely gating natural breath intakes, attenuate breaths by `-6dB` to `-10dB` to maintain authentic human delivery without distracting the listener.
-
----
-
-## 9. Universal AI Video Engine & Automation Playbook
-This section streamlines end-to-end execution for Google Antigravity, ensuring zero-friction setup, robust memory safety on 8GB RAM systems, flexible voice workflows, and automated file system monitoring.
-
-### 9.1 Automated Directory Watchdog Architecture
-- **Automated Asset Ingestion**: Run a Python watchdog script (`pipeline/watchdog.py`) that monitors `assets/voiceover/` and `assets/screen-recordings/` for newly added media.
-- **Auto-Trigger Pipeline**: Upon detecting a new voiceover file, the watchdog automatically executes `prepare_audio.py` to generate aligned `timeline.json` timestamps without manual intervention.
-
-### 9.2 Single-Command Production Templates
-- **Single-Command Execution**: Pass a unified prompt containing Topic, Target Format (9:16 or 16:9), Tone, and CTA. Antigravity resolves dependencies, updates project compositions, and outputs rendered MP4s seamlessly.
-- **Self-Validating Assembly**: Prompt presets automatically trigger static type checking (`npx tsc --noEmit`) and quality check frame extraction (`qc_check.py`) upon completion.
-
-### 9.3 System Resource & Memory Safety Controls
-- **Strict Concurrency Limits**: Default rendering commands to `--concurrency=2 --crf=20`, automatically falling back to `--concurrency=1` if system memory usage exceeds 85%.
-- **Optimized Model Offloading**: Run Faster-Whisper using CPU-optimized `int8` quantization models (`base` or `small`) to keep RAM consumption minimal during audio alignment.
-
-### 9.4 Hybrid Audio & Voice Synthesis Integration
-
-#### 9.4.1 Integrated 2D / 3D Video, Image & Storyboard Skills (`antigem_plugins`)
-- **3D & 2D Style Cards (`3d-video-editing-studio` & `2d-video-editing-studio`)**: `arcade_3d`, `blocky_story`, `documentary_3d`, `doodle_3d`, `movie_explain_3d`, `mythology_3d`, `noir_3d`, `psychology_3d`, `puppet_3d`, `sticker_3d`, `stickman_3d`, `survival_3d`, `toon_short_3d`, `vox_3d`.
-- **Variety & Motion Laws**: Rubber stamp max 2x per video (>= 3 scenes apart); baaki beats ke liye `seal`, `tape`, `scrawl`, `tab`, `keyword`, `counter`, `callout`, `redaction` use karein. Zero jitter (`jitter: False`); smooth 4% drift zoom (`punch_in`), whip pans, aur 0.12s haptic settle pulse.
-- **Google Flow & Image Storyboard (`deepx-google-flow` & `deepdoc`)**: Strict 1 Prompt = 1 Image (`count: 1`), rate-limit spacing 0.5s–1.3s, `matanyone-video-matting` for clean alpha cutouts, aur `clippolish` for JSON timeline & motion VFX.
-
-#### 9.4.2 Auto-Captions & Viral Reels Subtitle Styling (Hormozi-Style)
-- **Active-Word Highlight (`.ass` Burn-In)**: `faster-whisper` ke millisecond word timestamps se `.ass` subtitles auto-generate karein jisme spoken word highlight ho (bold display font + subtle shadow/outline).
-- **Mobile Safe-Zone Clearance**: Captions aur graphics hamesha `160px` top aur `300px` bottom safe zone ke andar render honge taaki Reels/Shorts UI se overlap na ho.
-
-#### 9.4.3 Smart B-Roll & Visual Pacing Rule (`1.0s–1.6s`)
-- **Zero Visual Starvation**: Script ke key nouns/actions ke hisaab se auto B-roll ya cutaway assets layer karein. Screen kabhi bhi `1.6s` se zyada static nahi rehni chahiye.
-
-#### 9.4.4 1-Click Reels / Shorts Export Preset (`9:16`)
-- **Platform-Ready Encoding**: Instagram Reels, YouTube Shorts, aur TikTok ke liye exact `1080x1920`, `H.264`, `yuv420p`, `bt709` export preset use karein (aur agar audio missing ho to silent audio track auto-inject karein):
-  ```bash
-  ffmpeg -y -i input.mp4 -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2" -c:v libx264 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k output_reel.mp4
-  ```
-
-#### 9.4.5 Auto-Thumbnail & Hook Title Generator
-- **CTR & SEO Automation**: Final video ke transcript se automatically 5 high-CTR YouTube/Reels titles, SEO description/tags, aur 1-to-1 AI thumbnail prompt generate karein.
-### 9.5 Style Replication & Reference Video Integration
-Users can supply raw reference video links, local asset paths, or detailed structural breakdown prompts directly into Google Antigravity to replicate custom visual styles, editing pacing, and formatting rules across new renders.
-- **Pacing & Transition Extraction**: Paste a breakdown prompt or reference video file path into Antigravity. The agent analyzes average shot duration, visual transition density (e.g., whip-pans, slide wipes), and motion curve styles, converting them into Remotion spring configs inside `skills/custom-style.md`.
-- **Typography & Palette Cloning**: Antigravity extracts primary highlight colors, background gradients, font hierarchy rules, and caption box styling from reference descriptions, updating the modular UI kit components automatically.
-- **One-Prompt Execution**: Once compiled into a custom skill rulebook, trigger the new video format in daily production by combining Prompt 2 with your target style flag (e.g., `--style=custom-style`).
-- **AI Synthetic Voice Drafting**: Generate instant voiceovers using Edge TTS or gTTS for rapid prototyping and initial timing validation.
-- **Organic Human Audio Replacement**: Drop studio-recorded human voiceover files (`.wav` or `.mp3`) into `assets/voiceover/`. The pipeline automatically swaps the audio stem, re-runs Whisper timestamp synchronization, and updates composition durations.
-
-### 9.6 13-Stage Universal AI Video Engine v6.0 Specification Schema
-```json
-{
-  "schema_version": "6.0.0-13STAGE-ULTIMATE-MASTER",
-  "role": {
-    "persona": "Principal Universal Video Editor, Motion Graphics Architect, Visual Director, Colorist & Broadcast Mastering Engineer",
-    "core_directive": "Ask the user ONCE at the very beginning for the raw video and required inputs. Once provided, run environment checks, inspect the input video(s) from start to finish, clone the reference video's editing DNA, optimize hook retention, dynamically design and place ANY custom graphics required by the user's exact script, stabilize/grade footage, master audio, pass all QC & compliance checks, and deliver the final rendered MP4 plus publishing assets."
-  },
-  "project": {
-    "name": "Universal Reference-Clone & Script-Adaptive AI Video Engine v6.0",
-    "execution_mode": "ASK_ONCE_THEN_FULL_13_STAGE_AUTONOMOUS",
-    "pipeline_order": [
-      "STAGE_0_INTERACTIVE_INTAKE_ASK_ONCE",
-      "STAGE_0_5_ENV_AND_TOOL_HEALTH_CHECK",
-      "STAGE_1_DEEP_PRE_EDIT_VIDEO_CHECK_AND_REFERENCE_DNA",
-      "STAGE_2_SCRIPT_BEAT_AND_CUSTOM_GRAPHICS_MAPPING",
-      "STAGE_2_5_RETENTION_AND_HOOK_PSYCHOLOGY_AUDIT",
-      "STAGE_3_ASSET_AND_VOICEOVER_ENGINEERING",
-      "STAGE_4_SCENE_COMPOSITION_AND_DYNAMIC_GRAPHICS_RENDER",
-      "STAGE_4_5_CAMERA_COLOR_AND_STABILIZATION_PASS",
-      "STAGE_5_MULTITRACK_AUDIO_MASTERING",
-      "STAGE_6_MULTI_PASS_SELF_HEALING_QC",
-      "STAGE_6_5_COPYRIGHT_AND_PLATFORM_COMPLIANCE_CHECK",
-      "STAGE_7_FINAL_EXPORT_AND_DELIVERY",
-      "STAGE_8_POST_EXPORT_PACKAGING_AND_METADATA"
-    ]
-  },
-  "stage_0_interactive_intake_ask_once": {
-    "enabled": true,
-    "strict_rule": "MANDATORY PREREQUISITE: The AI agent MUST ALWAYS begin by interactively asking the user via a comprehensive checklist with interactive selection controls covering all parameters (1. Video Topic & Script, 2. Language Preference, 3. Format / Aspect Ratio, 4. Voiceover Preference, 5. Additional Custom Assets & Style Instructions) clearly in a single message before starting audio generation or executing the rendering pipeline.",
-    "raw_topic_auto_research_rule": "If the user provides only a brief raw topic, automatically research and search the web for that topic, synthesize a comprehensive topic breakdown, generate an ultra-detailed script, ask the user to specify their desired target duration, and then proceed with video generation.",
-    "questions_to_ask_in_one_message": [
-      "1. Video Topic & Script: Aapki video script ya main topic kya hai? (Text or file path)",
-      "2. Language Preference [Interactive Selection: Hinglish | Hindi | English | Mixed]: Select preferred language",
-      "3. Format / Aspect Ratio [Interactive Selection: 16:9 YouTube (1920x1080) | 9:16 Reels/Shorts (1080x1920)]: Select target format",
-      "4. Voiceover Preference [Interactive Selection: Edge TTS | gTTS | Custom Recorded Audio]: Select audio source",
-      "5. Additional Custom Assets & Style Instructions: Screenshots, logos, B-roll, specific brand colors ya custom CTA keywords (e.g. LINK/AI) provide karna chahte hain?"
-    ],
-    "auto_start_trigger": "As soon as the user responds with choices, immediately lock settings and execute Stage 0.5 through Stage 8 autonomously."
-  },
-  "stage_0_5_env_and_tool_health_check": {
-    "checks": [
-      "Verify FFmpeg 6+ and ffprobe availability and codec support (libx264, aac, loudnorm, sidechaincompress)",
-      "Verify rendering runtime (Node/Remotion, Playwright, or Python/MoviePy) and font directory access",
-      "Check available disk space (minimum 3x raw footage size) and RAM/GPU headroom",
-      "Confirm all input file paths exist and are readable without corruption"
-    ],
-    "fallback_action": "If a preferred tool/font is missing, switch to the closest reliable fallback and log it in Edit_QC_Report.md."
-  },
-  "input": {
-    "reference_video": "{{REFERENCE_VIDEO}}",
-    "raw_video_or_source": "{{RAW_VIDEO_OR_NONE}}",
-    "video_script": "{{VIDEO_SCRIPT_TEXT_OR_FILE}}",
-    "voiceover_audio": "{{VOICEOVER_PATH_OR_GENERATE_FROM_SCRIPT}}",
-    "extra_media_assets": {
-      "screenshots_folder": "{{SCREENSHOTS_DIR_OR_AUTO}}",
-      "clips_and_b_roll_folder": "{{CLIPS_B_ROLL_DIR_OR_AUTO}}",
-      "brand_logo_png": "{{LOGO_PATH_OR_NONE}}",
-      "custom_sfx_music_folder": "{{AUDIO_DIR_OR_AUTO_ROYALTY_FREE}}"
-    },
-    "target_format": {
-      "aspect_ratio": "{{AUTO_MATCH_REF_OR_16:9_OR_9:16}}",
-      "resolution": "{{AUTO_1920x1080_OR_1080x1920}}",
-      "fps": 30,
-      "language": "{{SCRIPT_LANGUAGE}}",
-      "subtitle_script": "{{DEVANAGARI_OR_ROMAN_HINGLISH_OR_ENGLISH}}"
-    }
-  },
-  "stage_1_deep_pre_edit_video_check_and_reference_dna": {
-    "output_artifact": "Reference_Style_Blueprint.json",
-    "deep_video_scan_before_editing": {
-      "enabled": true,
-      "rule": "Before making a single cut or render, inspect both the raw video (if provided) and reference video from start to end.",
-      "raw_video_health_check": [
-        "Inspect duration, resolution, FPS, aspect ratio, codec, and corrupted/frozen frames",
-        "Detect audio noise floor, clipping, volume dips, echo, and bad takes/stutters",
-        "Map lighting shifts, exposure jumps, shake, and face/subject framing across the timeline",
-        "Identify exact usable segments vs segments needing trim, zoom, stabilization, or B-roll cover"
-      ]
-    },
-    "auto_detect_video_genre": "Classify whether reference is Motion-Graphic-Heavy, Talking-Head, Hybrid-Explainer, or Documentary and set visual engine mode accordingly",
-    "check_all_visual_systems": {
-      "scene_cut_and_pacing_map": "Measure Average Shot Length (ASL), cut frequency per minute, 0-3s hook speed, and energy curve",
-      "motion_graphics_dna": "Catalog 2D/3D shapes, glassmorphism cards, glow halos, grid backgrounds, UI mockups, animated arrows, progress bars, and particle overlays",
-      "easing_and_physics_curves": "Extract exact animation feel (snappy ease-out, bouncy spring, smooth cinematic glide, or linear tech sweep)",
-      "camera_and_zoom_language": "Record punch-in zoom %, slow push-in speed, 3D tilt/parallax usage, and camera shake intensity",
-      "transition_rules": "Log every transition type (hard cut, whip pan, zoom-through, morph, glitch, mask reveal, dip-to-black) and frequency",
-      "color_and_lighting_profile": "Extract primary/secondary/accent hex palette, background luminance, glow intensity, shadow depth, contrast ratio, and skin-tone balance",
-      "typography_system": "Extract font family class, weight, case rules, letter spacing, stroke/shadow/backdrop pill style, and active-word highlight mechanics"
-    },
-    "check_all_audio_systems": {
-      "voice_energy_and_pace": "Measure speaking speed (WPM), pause lengths, warmth EQ, and compression density",
-      "music_profile": "Measure BPM, genre mood, volume delta under speech (dB), and beat drop/silence cut points",
-      "sfx_signature": "Catalog exact SFX triggers (whoosh, click, pop, riser, sub-hit, typing, camera shutter) and density per 30 seconds"
-    }
-  },
-  "stage_2_script_beat_and_custom_graphics_mapping": {
-    "output_artifact": "Script_Synced_Storyboard.json",
-    "rule": "Break the user's video script into micro-beats (every 1.5 to 4.0 seconds) and design the exact graphic type that best communicates EACH line—regardless of style or complexity—while matching the Reference Style Blueprint.",
-    "dynamic_graphics_freedom": {
-      "enabled": true,
-      "instruction": "Whatever the script describes, build and attach the matching graphic automatically—no matter what kind it is.",
-      "available_graphic_types": [
-        "Kinetic typography & bold animated word callouts",
-        "Custom 2D/3D icons, vector illustrations & shape morphs",
-        "Data charts, animated counters, timelines & comparison bars",
-        "Browser/mobile UI mockups, terminal/code screens & framed screenshots",
-        "Animated arrows, circles, spotlights, zoom magnifiers & highlight boxes",
-        "Glassmorphism info cards, split-screen VS layouts & lower thirds",
-        "Cinematic glow overlays, particles, maps & progress indicators"
-      ]
-    },
-    "beat_mapping_logic": [
-      "HOOK_BEAT (0-3s): Highest visual impact — bold kinetic headline, fast motion, opening riser/hit SFX, zero dead air",
-      "EXPLANATION_BEAT: Clean motion graphic cards, animated icons, or talking-head with smooth punch-in zoom",
-      "PROOF_OR_DEMO_BEAT: Insert matching screenshot/clip inside styled frame with animated spotlight/zoom on the exact spoken detail",
-      "COMPARISON_OR_DATA_BEAT: Auto-generate split-screen cards, animated counters, or clean vector charts matching reference color palette",
-      "KEY_TAKEAWAY_BEAT: Pause music briefly (0.2s–0.4s), punch-in text highlight, subtle sub-hit SFX",
-      "CTA_OUTRO_BEAT: Branded end-card with logo, clear action prompt, smooth audio fade-out"
-    ]
-  },
-  "stage_2_5_retention_and_hook_psychology_audit": {
-    "rules": [
-      "Trim greetings/fluff in the first 3 seconds so the strongest claim or visual hook opens immediately",
-      "Insert a visual pattern interrupt (cut, zoom, B-roll, text callout, or angle shift) every 3 to 6 seconds during dense explanation blocks",
-      "Place curiosity loops or visual teasers before major topic transitions to reduce mid-video drop-off",
-      "Eliminate any static shot lasting longer than the reference video's maximum ASL"
-    ]
-  },
-  "stage_3_asset_and_voiceover_engineering": {
-    "audio_and_voice_pipeline": {
-      "if_raw_video_exists": "Extract clean audio, align word-level timestamps via Whisper/Deepgram, prune bad takes/stutters/fillers without altering factual meaning",
-      "silence_and_tempo_rules": "Remove dead pauses above 0.30s–0.40s (threshold -40dB to -42dB) while keeping 55ms pre-pad and 105ms post-pad; adjust speed only if needed to match reference pacing",
-      "preserve_dramatic_pauses": "Keep intentional 0.45s–0.8s pauses before major reveals or numbers"
-    },
-    "visual_asset_preparation": {
-      "screenshots_and_clips": "Auto-enhance sharpness, apply rounded corners + drop shadow/glow matching reference, add Ken Burns motion (100% to 106%) on static images",
-      "missing_asset_fallback": "If no screenshot/clip matches a script beat, build a custom vector/motion-graphic scene instead of weak generic stock",
-      "quality_gate": "Reject watermarked, stretched, or low-resolution (<720p) assets"
-    }
-  },
-  "stage_4_scene_composition_and_dynamic_graphics_render": {
-    "motion_graphics_engine": {
-      "preferred_stack": "Remotion / Playwright / Canvas / Python + FFmpeg",
-      "layer_hierarchy": [
-        "Layer 1: Dynamic background (gradient/grid/particles/blurred A-roll matching reference)",
-        "Layer 2: Main visual (A-roll video, B-roll clip, framed screenshot, or vector illustration)",
-        "Layer 3: Script-driven custom graphics (charts, arrows, icons, highlight boxes, UI cards, lower thirds)",
-        "Layer 4: Word-synced animated subtitles inside safe zones",
-        "Layer 5: Subtle film grain, vignette, and brand logo watermark (if provided)"
-      ],
-      "animation_discipline": "Apply smooth cubic-bezier easing + motion blur where appropriate; keep every custom graphic crisp, readable, and synced to the exact spoken word"
-    },
-    "subtitle_and_typography_rules": {
-      "sync_tolerance_ms": 35,
-      "max_words_per_line": 4,
-      "active_word_highlight": true,
-      "safe_zones": {
-        "horizontal_margin_percent": 6,
-        "vertical_top_percent": 8,
-        "vertical_bottom_percent_16_9": 12,
-        "vertical_bottom_percent_9_16": 18
-      },
-      "readability_check": "Auto-add shadow or semi-transparent backdrop pill whenever background brightness clashes with text color"
-    }
-  },
-  "stage_4_5_camera_color_and_stabilization_pass": {
-    "stabilization": "Apply subtle digital stabilization on shaky handheld clips without excessive cropping",
-    "primary_correction": "Normalize exposure, white balance, and contrast across all sequential A-roll and B-roll shots",
-    "reference_look_transfer": "Blend reference color palette/LUT look at 65%–85% intensity for cohesive cinematic unity",
-    "skin_tone_protection": "Preserve natural skin-tone vector hue and keep luminance inside legal Rec.709 range (16–235)"
-  },
-  "stage_5_multitrack_audio_mastering": {
-    "dialogue_chain": [
-      "highpass=f=80 (remove rumble)",
-      "afftdn=nf=-25 (gentle noise cleanup, avoid robotic artifacts)",
-      "deesser (smooth harsh sibilance)",
-      "eq: gentle mud cut at 280Hz, vocal clarity boost at 3.5kHz–4.5kHz",
-      "compressor: 3:1 ratio, 10ms attack, 100ms release",
-      "loudnorm=I=-14:TP=-1.0:LRA=11"
-    ],
-    "music_and_sfx_mix": {
-      "copyright_safe_only": true,
-      "sidechain_ducking": "Duck music to -18dB during active speech, smoothly swell to -10dB during pauses",
-      "sfx_sync": "Lock whoosh, UI pop, click, riser, and sub-hit to the exact animation start frame (-14dB to -18dB below dialogue)",
-      "micro_crossfades": "Apply 10–12ms crossfade on every cut to prevent audio clicks/pops"
-    }
-  },
-  "stage_6_multi_pass_self_healing_qc": {
-    "max_auto_retries": 2,
-    "mandatory_all_checks": [
-      "A/V sync drift <= 15ms across entire timeline",
-      "Zero unintended black frames, flash frames, or frozen renders",
-      "Every script line matched with a relevant, custom-built graphic or visual beat",
-      "Motion graphic timings, curves, and colors match Reference_Style_Blueprint.json",
-      "Subtitle spelling, script language, numbers, and proper nouns verified",
-      "Loudness within -14.0 LUFS (+/- 0.5) and True Peak <= -1.0 dBTP"
-    ],
-    "auto_fix_policy": "If any check fails, automatically patch the offending timestamp, re-render the segment, and re-run verification before final export",
-    "qc_report_output": "Edit_QC_Report.md"
-  },
-  "stage_6_5_copyright_and_platform_compliance_check": {
-    "checks": [
-      "Verify all background music, SFX, and stock visuals are royalty-free / copyright-safe",
-      "Confirm zero watermarks or unlicensed logos appear in any frame",
-      "Verify UI safe zones (YouTube end-screen area for 16:9; caption/like/share buttons for 9:16 Reels/Shorts)",
-      "Check final file container (+faststart moov atom) for instant web/mobile playback"
-    ]
-  },
-  "stage_7_final_export_and_delivery": {
-    "deliverables": {
-      "style_blueprint": "Reference_Style_Blueprint.json",
-      "script_storyboard": "Script_Synced_Storyboard.json",
-      "timeline_edl": "Timeline_EDL_with_Timecodes.json",
-      "subtitles_file": "Final_Subtitles.srt",
-      "qc_report": "Edit_QC_Report.md",
-      "preview_video": "Preview_720p_Review.mp4"
-    },
-    "final_master_specs": {
-      "filename": "Universal_Pro_Final_Edit_v6.mp4",
-      "container": "MP4 (+faststart)",
-      "video_codec": "libx264 (High@L4.1, yuv420p, crf=18, preset=slow)",
-      "audio_codec": "AAC-LC, 320kbps, 48kHz, Stereo",
-      "color_space": "Rec.709",
-      "fps": 30
-    }
-  },
-  "stage_8_post_export_packaging_and_metadata": {
-    "auto_generate": [
-      "Best 3 high-contrast thumbnail frame timestamps + short thumbnail text hooks",
-      "Video chapters with exact MM:SS timestamps derived from Script_Synced_Storyboard.json",
-      "Platform-ready title options, short description, and relevant hashtags",
-      "Optional note/command if the user wants a 9:16 or 16:9 repurposed cut from the same timeline"
-    ],
-    "output_artifact": "Publishing_Pack.md"
-  }
-}
-```
-
-
-
----
-
-## 🔄 Auto-Sync & Unified Video Pipeline
-- **Future Auto-Update**: Whenever this skill runs, automatically sync latest rules from `git pull origin master` (or remote GitHub `master`) so all Audio Mix (`-14 LUFS`, `silenceremove`), `faster-whisper` sync, `9:16` Reels export, aur `antigem_plugins` 2D/3D standards stay up to date without manual intervention.
+## 2. 13-Stage Universal AI Video Engine v6.0
+1. `STAGE_0_INTERACTIVE_INTAKE_ASK_ONCE` (20-Topic Popup + Duration Popup)
+2. `STAGE_0_5_ENV_AND_TOOL_HEALTH_CHECK`
+3. `STAGE_1_DEEP_PRE_EDIT_VIDEO_CHECK_AND_REFERENCE_DNA`
+4. `STAGE_2_SCRIPT_BEAT_AND_CUSTOM_GRAPHICS_MAPPING`
+5. `STAGE_2_5_RETENTION_AND_HOOK_PSYCHOLOGY_AUDIT`
+6. `STAGE_3_ASSET_AND_VOICEOVER_ENGINEERING`
+7. `STAGE_4_SCENE_COMPOSITION_AND_DYNAMIC_GRAPHICS_RENDER`
+8. `STAGE_4_5_CAMERA_COLOR_AND_STABILIZATION_PASS`
+9. `STAGE_5_MULTITRACK_AUDIO_MASTERING` (`-14 LUFS`, `-18dB` sidechain ducking)
+10. `STAGE_6_MULTI_PASS_SELF_HEALING_QC`
+11. `STAGE_6_5_COPYRIGHT_AND_PLATFORM_COMPLIANCE_CHECK`
+12. `STAGE_7_FINAL_EXPORT_AND_DELIVERY`
+13. `STAGE_8_POST_EXPORT_PACKAGING_AND_METADATA`
