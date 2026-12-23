@@ -1,5 +1,5 @@
 ---
-name: autonomous-video-production-playbook
+name: video-editing-tools-installer
 description: Complete Master Setup Guide, Architectural Specifications, Operational Prompts, Google Colab MCP integration, and Premiere Pro post-processing workflow for the Automated Hybrid Tech Video Editing Pipeline (Remotion, Faster-Whisper, Edge-TTS, FFmpeg).
 ---
 
