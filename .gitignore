@@ -1,0 +1,12 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies & Logs
+node_modules/
+__pycache__/
+*.pyc
+*.log
+.env
