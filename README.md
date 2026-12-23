@@ -1,4 +1,4 @@
-# 🧩 GTW PLUGINS BUNDLE
+# 🧩 Genius Trading Wallah Plugins Bundles
 
 Centralized bundle repository for **Genius Trading Wallah Plugins**, **AntiGem Plugins**, and third-party plugin collections.
 
@@ -10,6 +10,6 @@ Centralized bundle repository for **Genius Trading Wallah Plugins**, **AntiGem P
 ## 🚀 Quick Start
 
 ```bash
-git clone https://github.com/Satyenderparihar/GTW-PLUGINS-BUNDLE.git
-cd GTW-PLUGINS-BUNDLE
+git clone https://github.com/Satyenderparihar/genius-trading-wallah-plugins-bundles.git
+cd genius-trading-wallah-plugins-bundles
 ```
