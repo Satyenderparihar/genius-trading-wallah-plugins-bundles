@@ -395,6 +395,22 @@ This section streamlines end-to-end execution for Google Antigravity, ensuring z
 - **3D & 2D Style Cards (`3d-video-editing-studio` & `2d-video-editing-studio`)**: `arcade_3d`, `blocky_story`, `documentary_3d`, `doodle_3d`, `movie_explain_3d`, `mythology_3d`, `noir_3d`, `psychology_3d`, `puppet_3d`, `sticker_3d`, `stickman_3d`, `survival_3d`, `toon_short_3d`, `vox_3d`.
 - **Variety & Motion Laws**: Rubber stamp max 2x per video (>= 3 scenes apart); baaki beats ke liye `seal`, `tape`, `scrawl`, `tab`, `keyword`, `counter`, `callout`, `redaction` use karein. Zero jitter (`jitter: False`); smooth 4% drift zoom (`punch_in`), whip pans, aur 0.12s haptic settle pulse.
 - **Google Flow & Image Storyboard (`deepx-google-flow` & `deepdoc`)**: Strict 1 Prompt = 1 Image (`count: 1`), rate-limit spacing 0.5s–1.3s, `matanyone-video-matting` for clean alpha cutouts, aur `clippolish` for JSON timeline & motion VFX.
+
+#### 9.4.2 Auto-Captions & Viral Reels Subtitle Styling (Hormozi-Style)
+- **Active-Word Highlight (`.ass` Burn-In)**: `faster-whisper` ke millisecond word timestamps se `.ass` subtitles auto-generate karein jisme spoken word highlight ho (bold display font + subtle shadow/outline).
+- **Mobile Safe-Zone Clearance**: Captions aur graphics hamesha `160px` top aur `300px` bottom safe zone ke andar render honge taaki Reels/Shorts UI se overlap na ho.
+
+#### 9.4.3 Smart B-Roll & Visual Pacing Rule (`1.0s–1.6s`)
+- **Zero Visual Starvation**: Script ke key nouns/actions ke hisaab se auto B-roll ya cutaway assets layer karein. Screen kabhi bhi `1.6s` se zyada static nahi rehni chahiye.
+
+#### 9.4.4 1-Click Reels / Shorts Export Preset (`9:16`)
+- **Platform-Ready Encoding**: Instagram Reels, YouTube Shorts, aur TikTok ke liye exact `1080x1920`, `H.264`, `yuv420p`, `bt709` export preset use karein (aur agar audio missing ho to silent audio track auto-inject karein):
+  ```bash
+  ffmpeg -y -i input.mp4 -vf "scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2" -c:v libx264 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k output_reel.mp4
+  ```
+
+#### 9.4.5 Auto-Thumbnail & Hook Title Generator
+- **CTR & SEO Automation**: Final video ke transcript se automatically 5 high-CTR YouTube/Reels titles, SEO description/tags, aur 1-to-1 AI thumbnail prompt generate karein.
 ### 9.5 Style Replication & Reference Video Integration
 Users can supply raw reference video links, local asset paths, or detailed structural breakdown prompts directly into Google Antigravity to replicate custom visual styles, editing pacing, and formatting rules across new renders.
 - **Pacing & Transition Extraction**: Paste a breakdown prompt or reference video file path into Antigravity. The agent analyzes average shot duration, visual transition density (e.g., whip-pans, slide wipes), and motion curve styles, converting them into Remotion spring configs inside `skills/custom-style.md`.
