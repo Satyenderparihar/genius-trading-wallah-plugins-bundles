@@ -1,15 +1,8 @@
-# 🧩 Genius Trading Wallah Plugins Bundles
+# 🧩 genius-trading-wallah-plugins-bundles
 
-Centralized bundle repository for **Genius Trading Wallah Plugins**, **AntiGem Plugins**, and third-party plugin collections.
+Auto-synced index (**2 bundle folders**). Any folder added, renamed, or deleted updates this README automatically.
 
-## 📁 Bundled Collections
-
-- [`genius-trading-wallah-plugins/`](./genius-trading-wallah-plugins/) — Official Genius Trading Wallah Plugins, Skills, Rules, and Workflows
-- [`antigem_plugins/`](./antigem_plugins/) — AntiGem Official, Dipeshkrydv, and Community Plugins (`16` plugins organized folder-wise)
-
-## 🚀 Quick Start
-
-```bash
-git clone https://github.com/Satyenderparihar/genius-trading-wallah-plugins-bundles.git
-cd genius-trading-wallah-plugins-bundles
-```
+| # | Bundle Folder | Open |
+| :-: | :--- | :--- |
+| 1 | `antigem_plugins` | [Browse](antigem_plugins/) |
+| 2 | `genius-trading-wallah-plugins` | [Browse](genius-trading-wallah-plugins/) |
