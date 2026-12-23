@@ -1,10 +1,9 @@
 # youtube-plugin-genius-trading-wallah — Examples & References
 
-## Included Skills (25)
+## Included Skills (24)
 
 - `claude-youtube` (`skills/claude-youtube.md`)
 - `last30days-trend-scanner` (`skills/last30days-trend-scanner.md`)
-- `video-link-to-notes-everything` (`skills/video-link-to-notes-everything.md`)
 - `viral-captions-and-ctas` (`skills/viral-captions-and-ctas.md`)
 - `viral-hooks` (`skills/viral-hooks.md`)
 - `viral-idea-validator` (`skills/viral-idea-validator.md`)
