@@ -21,3 +21,11 @@ When the user types `/image-making` or asks to see all image-making skills, imme
 ## Usage Examples (English & Hindi)
 - **English:** "Run image making for me"
 - **Hindi / Hinglish:** "Mere liye image making chalao"
+
+
+---
+
+## 🖼️ Integrated `antigem_plugins` Google Flow, Storyboard & 3D Rules
+- **Google Flow (`deepx-google-flow`)**: Strict `1 Prompt = 1 Image` (`count: 1`), rate-limit spacing `0.5s–1.3s`, aur `matanyone-video-matting` for clean alpha cutouts.
+- **Visual Storyboard (`deepdoc`)**: 12-column grid, 3-layer parallax, soft two-tier padded shadows (zero clipped edges), aur adaptive white die-cut contour outlines.
+- **3D & Lookdev (`blender-forge`)**: Concrete lens (`24mm`/`35mm`/`85mm`), rim lighting, chiaroscuro, aur stylized NPR/anime scene composition.

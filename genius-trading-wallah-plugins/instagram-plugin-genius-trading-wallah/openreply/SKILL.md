@@ -36,3 +36,11 @@ npm run db:generate
 # Start background queue worker
 npm run worker
 ```
+
+
+---
+
+## 📱 Integrated `antigem_plugins` Instagram Automation, SEO & Safety
+- **Reels Video SEO (`instagram-reels-video-seo`)**: High-retention 3-second hook, keyword-rich captions, aur trending audio/hashtag strategy.
+- **Meta Safety (`instagram-meta-safety`)**: Rate-limit safe scheduling, zero spammy bulk actions, aur compliant upload rules (`instagram-upload-rules`).
+- **9:16 Reel Export Preset**: `1080x1920`, `H.264`, `yuv420p`, `bt709`, `-14 LUFS` audio, aur `160px` top / `300px` bottom safe-zone clearance.

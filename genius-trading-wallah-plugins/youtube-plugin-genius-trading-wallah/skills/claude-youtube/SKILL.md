@@ -225,3 +225,11 @@ Default to markdown. For `metadata` sub-skill, produce copy-paste-ready plain te
 For `calendar`, produce a markdown table. For `audit`, produce a structured report with
 scores. Always end with a "Next Steps" section pointing the user to the logical next
 sub-skill (e.g., after `audit` → suggest `strategy` or the lowest-scoring dimension's sub-skill).
+
+
+---
+
+## ▶️ Integrated `antigem_plugins` YouTube Automation, SEO & Thumbnails
+- **YouTube SEO Audit (`youtube-seo-audit`)**: Transcript-based high-CTR title generation, keyword-rich descriptions, chapters, aur competitor gap analysis.
+- **Thumbnail Design (`youtube-thumbnail-design`)**: 3-element rule (Subject + Emotion + 2–3 word bold text), high contrast, aur A/B prompt variants.
+- **Upload & Shorts Rules (`youtube-upload-rules`)**: `16:9` / `9:16` Shorts safe-zones, `-14 LUFS` audio normalization, aur automated metadata packaging.
