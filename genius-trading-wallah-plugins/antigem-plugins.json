@@ -144,6 +144,22 @@
         "repair",
         "mcp"
       ]
+    },
+    {
+      "path": "instagram-plugin-genius-trading-wallah",
+      "id": "instagram-plugin-genius-trading-wallah",
+      "name": "GTW · Instagram Automation & OpenReply Studio",
+      "version": "1.0.0",
+      "description": "Instagram comment-to-DM automation plugin powered by OpenReply (self-hosted Next.js + Prisma + worker app) and AntiGem skill/MCP helper.",
+      "icon": "icon.svg",
+      "category": "social",
+      "tags": [
+        "instagram",
+        "openreply",
+        "comment-to-dm",
+        "automation",
+        "dm"
+      ]
     }
   ]
 }

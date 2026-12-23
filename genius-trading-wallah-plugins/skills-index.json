@@ -1,5 +1,5 @@
 {
-  "total": 86,
+  "total": 87,
   "skills": [
     {
       "id": "ai-token-saved-with-headroom",
@@ -688,6 +688,14 @@
       "plugin": "skill-creator-repair-installer-plugin",
       "antigem_path": "skill-creator-repair-installer-plugin/skills/skill-to-mcp-converter.md",
       "path": "skill-creator-repair-installer-plugin/skills/skill-to-mcp-converter/SKILL.md"
+    },
+    {
+      "id": "openreply-instagram-dm",
+      "name": "openreply-instagram-dm",
+      "description": "Configure, deploy, and customize the bundled OpenReply self-hosted Instagram comment-to-DM automation app (Next.js, Prisma, PostgreSQL, Redis, Meta API / Zernio worker).",
+      "plugin": "instagram-plugin-genius-trading-wallah",
+      "antigem_path": "instagram-plugin-genius-trading-wallah/skills/openreply-instagram-dm.md",
+      "path": "instagram-plugin-genius-trading-wallah/skills/openreply-instagram-dm/SKILL.md"
     }
   ]
 }
