@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "id": "token-saved-plugin-genius-trading-wallah",
+  "name": "GTW \u00b7 Token Saved & Headroom Compression Studio",
+  "version": "1.0.0",
+  "description": "Token compression plugin powered by Headroom: locally compresses AI agent tool outputs, logs, RAG chunks, files, and conversation history before reaching the LLM.",
+  "author": "Genius Trading Wallah (Satyenderparihar)",
+  "homepage": "https://github.com/Satyenderparihar/genius-trading-wallah-plugins-bundles",
+  "icon": "icon.svg",
+  "icons": {
+    "128": "icon.png"
+  },
+  "skills": "skills",
+  "keywords": [
+    "tokens",
+    "compression",
+    "headroom",
+    "context-window",
+    "llm",
+    "genius-trading-wallah"
+  ],
+  "background": {
+    "service_worker": "worker.js",
+    "type": "module"
+  },
+  "worker": "worker.js",
+  "permissions": [
+    "storage"
+  ],
+  "mcp_tools": [
+    {
+      "name": "gtw_token_saved_status",
+      "description": "Show plugin status, bundled Headroom compression source location, and available token-saving skills.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    }
+  ]
+}

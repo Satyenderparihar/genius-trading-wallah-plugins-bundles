@@ -1,5 +1,5 @@
 {
-  "total": 87,
+  "total": 88,
   "skills": [
     {
       "id": "ai-token-saved-with-headroom",
@@ -696,6 +696,14 @@
       "plugin": "instagram-plugin-genius-trading-wallah",
       "antigem_path": "instagram-plugin-genius-trading-wallah/skills/openreply-instagram-dm.md",
       "path": "instagram-plugin-genius-trading-wallah/skills/openreply-instagram-dm/SKILL.md"
+    },
+    {
+      "id": "headroom-token-saver",
+      "name": "headroom-token-saver",
+      "description": "Locally compress AI agent tool outputs, verbose logs, RAG chunks, files, and conversation history with Headroom to save LLM tokens while preserving errors, paths, and key numbers.",
+      "plugin": "token-saved-plugin-genius-trading-wallah",
+      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/headroom-token-saver.md",
+      "path": "token-saved-plugin-genius-trading-wallah/skills/headroom-token-saver/SKILL.md"
     }
   ]
 }
