@@ -617,3 +617,46 @@ Users can supply raw reference video links, local asset paths, or detailed struc
   }
 }
 ```
+
+
+---
+
+## 🎙️ 2. Audio Mix, Silence Removal & Broadcast Mastering (Trained from `antigem_plugins`)
+
+### 2.1 Automatic Silence Removal (`FFmpeg silenceremove`)
+- **Zero Dead-Air Law**: Har voiceover (`vo.mp3` / `vo.wav`) aur raw recording se unnecessary silence aur breathing gaps ko automatically trim karein:
+  ```bash
+  ffmpeg -y -i input_vo.wav -af "silenceremove=start_periods=1:start_duration=0.15:start_threshold=-40dB:stop_periods=-1:stop_duration=0.25:stop_threshold=-40dB" clean_vo.wav
+  ```
+- **0.000s Attack Sync**: Audio sample 0 must align with Video frame 0.
+
+### 2.2 Multi-Provider Voice Synthesis & Word-Level Alignment
+- **Voice Providers (`core/voice.py`)**:
+  - Free Neural: `edge-tts` (`hi-IN-MadhurNeural`, `hi-IN-SwaraNeural`, `en-US-ChristopherNeural`)
+  - Cloned / SSE Timestamps: `cartesia` (`sonic-3`)
+  - Custom User Audio: `audio/vo.mp3` / `ElevenLabs`
+- **Millisecond Word Alignment (`core/align.py`)**:
+  - `faster-whisper` (`int8` CPU) / `openai-whisper` / SRT / JSON alignment se har word ka exact millisecond timestamp extract karein taaki captions aur visual beats 100% sync rahein.
+
+### 2.3 Broadcast Audio Mixing & Sidechain Music Ducking (`-14 LUFS`)
+- **Dynamic Sidechain Ducking**: Voiceover bolte waqt Background Music (BGM) automatically `-18dB` duck hona chahiye (`sidechaincompress` / envelope follower).
+- **SFX Layering**: `<project>/sfx/`, `audio/sfx_blocky/` (33 WAVs), aur `audio/sfx/` (12 curated risers/whooshes/pops) ko har scene transition aur emphasis beat par layer karein.
+- **Loudness Normalization (`-14 LUFS`)**:
+  ```bash
+  ffmpeg -y -i mixed_raw.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11" build/mix.wav
+  ```
+
+---
+
+## 🎬 3. Integrated 2D / 3D Video, Image & Storyboard Skills (`antigem_plugins`)
+
+### 3.1 3D & 2D Style Cards (`3d-video-editing-studio` & `2d-video-editing-studio`)
+- **Supported Style Cards**: `arcade_3d`, `blocky_story`, `documentary_3d`, `doodle_3d`, `movie_explain_3d`, `mythology_3d`, `noir_3d`, `psychology_3d`, `puppet_3d`, `sticker_3d`, `stickman_3d`, `survival_3d`, `toon_short_3d`, `vox_3d`.
+- **Variety & Motion Laws**:
+  - Rubber stamp max 2x per video (>= 3 scenes apart); baaki beats ke liye `seal`, `tape`, `scrawl`, `tab`, `keyword`, `counter`, `callout`, `redaction` use karein.
+  - Zero jitter (`jitter: False`); smooth 4% drift zoom (`punch_in`), whip pans, aur 0.12s haptic settle pulse.
+
+### 3.2 Google Flow & Image Storyboard (`deepx-google-flow` & `deepdoc`)
+- **Strict 1 Prompt = 1 Image**: `count: 1` per prompt; rate-limit spacing 0.5s–1.3s.
+- **MatAnyone Video Matting**: Background removal aur clean alpha cutouts ke liye `matanyone-video-matting`.
+- **ClipPolish (`clippolish`)**: JSON-based timeline editing, motion VFX, aur final render QA.
