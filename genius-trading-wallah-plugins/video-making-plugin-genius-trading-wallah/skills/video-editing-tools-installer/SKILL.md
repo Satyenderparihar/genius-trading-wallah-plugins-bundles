@@ -53,8 +53,8 @@ Immediately ask the remaining production parameters via `ask_question` popups (s
    - `9:16 Reels / Shorts (1080x1920)`
    - `16:9 YouTube (1920x1080)`
 3. **Audio / Voiceover Source Popup**:
+   - `(Recommended) VoxCPM2 (Free Open-Source 48kHz Voice Cloning - Hindi/30 Langs)`
    - `Edge-TTS (Free Neural)`
-   - `VoxCPM2 (Free Open-Source 48kHz Voice Cloning - Hindi/30 Langs)`
    - `Cartesia Sonic-3 (Cloned Voice)`
    - `gTTS (Simple Hindi)`
    - `Custom Recorded Audio (assets/voiceover/)`
