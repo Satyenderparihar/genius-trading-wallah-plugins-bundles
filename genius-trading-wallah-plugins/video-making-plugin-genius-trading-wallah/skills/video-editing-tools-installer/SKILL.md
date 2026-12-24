@@ -58,6 +58,22 @@ Immediately ask the remaining production parameters via `ask_question` popups (s
    - `Cartesia Sonic-3 (Cloned Voice)`
    - `gTTS (Simple Hindi)`
    - `Custom Recorded Audio (assets/voiceover/)`
+4. **Silence Removal & Audio Mastering Popup**:
+   - `(Recommended) Auto Silence Remove + -14 LUFS + BGM Ducking (-18dB)`
+   - `Auto Silence Remove + -14 LUFS Only`
+   - `Keep Natural Pauses (No Silence Trim) + -14 LUFS`
+5. **Visual Style / Mode Popup**:
+   - `(Recommended) Hybrid Mode A (Light) + Mode B (Dark Documentary)`
+   - `Mode A Only (Monochrome Editorial Motion Graphics)`
+   - `Mode B Only (Gamified Dark Tech-Documentary)`
+6. **Captions & Safe Zone Popup**:
+   - `(Recommended) Hormozi Active-Word Highlight + Mobile Safe Zone (160px/300px)`
+   - `Clean Minimal Subtitles`
+   - `No Captions`
+7. **SFX & Visual Pacing Popup**:
+   - `(Recommended) Auto SFX (whoosh/pop/thud) + 1.5s Visual Beats`
+   - `Minimal SFX Only`
+   - `No SFX`
 
 ### Step D: Full Autonomous Execution
 Once Topic, Duration, Language, Aspect Ratio, and Audio Source are selected, lock all parameters and automatically execute:
