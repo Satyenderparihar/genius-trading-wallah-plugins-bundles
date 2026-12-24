@@ -13,7 +13,9 @@ Automated Hybrid Tech Video Editing Pipeline, 13-Stage Universal Video Engine v6
 
 As soon as Step 1 tool verification outputs `DONE` (all core tools verified), the agent MUST **automatically** launch the interactive popup workflow using `ask_question` without waiting for the user to prompt again:
 
-### Step A: Auto-Suggest 20 Topics via Popup (`ask_question`)
+### Step A: Auto-Suggest 20 Topics via Popup (`ask_question`) + Viral Topic Intelligence (`youtube-viral-topic-title-seo-growth-engine`)
+
+> **Viral Topic Engine Integration**: Whenever live trending topics are needed (or when the user selects `Other` / asks for viral topics), invoke `youtube-viral-topic-title-seo-growth-engine` (UVTIE v30.0: `SEARCH -> COLLECT -> VERIFY -> ANALYZE -> SCORE -> RANK`) via `search_web` to surface real **HOT NOW / RISING** topics with 8-component trend scores.
 
 Call `ask_question` with 20 trending, high-retention video topics (plus the built-in `Other` option for custom topics):
 
@@ -39,6 +41,12 @@ Call `ask_question` with 20 trending, high-retention video topics (plus the buil
 20. Complete Beginner Guide to Motion Graphics with Code
 
 *(Plus `Other` in the popup so the user can type any custom topic.)*
+
+#### Post-Topic Viral Angle & Hook Lock (`youtube-viral-topic-title-seo-growth-engine`)
+Immediately after the user selects or enters a topic in Step A, apply `youtube-viral-topic-title-seo-growth-engine` before moving to script generation:
+- **6-Angle Viral Framing Matrix (Section 29)**: Pick the strongest viral angle (Contrarian/Myth-Buster, Speed/Zero-to-Hero, Free/$0 Alternative, Mistake/Warning, Behind-the-Scenes Workflow, or 2026 Paradigm Shift).
+- **Retention & Hook Engineering (Section 23)**: Lock a 3-second pattern-interrupt Shorts hook or 30-second Long-Form intro (`0–8s` Hook -> `8–20s` Stakes -> `20–30s` Roadmap).
+- **Direct Topic-to-Upload-Pack (Sections 31 & 33)**: Prepare 10-Title CTR options (highlighting #1 Top Recommended Title + 3-word Thumbnail Text), primary/Hinglish keyword cluster, SEO description, tags, and pinned comment CTA.
 
 ### Step B: Auto-Ask Script Duration via Popup (`ask_question`)
 
@@ -93,9 +101,10 @@ Immediately ask the remaining production parameters via `ask_question` popups (s
 ### Step D: Full Autonomous Execution
 
 Once Topic, Duration, Language, Aspect Ratio, and Audio Source are selected, lock all parameters and automatically execute:
-- Generate a high-retention, word-timed script tailored to the chosen topic, language & exact duration.
+- Generate a high-retention, word-timed script tailored to the chosen topic, viral angle, 3s/30s hook, language & exact duration.
 - Run audio/voiceover generation using the selected provider (`edge-tts` / `cartesia` / `gTTS` / custom audio) + `faster-whisper` word-level alignment (`timeline.json`).
 - Build/update Remotion Mode A / Mode B scenes for the chosen aspect ratio, apply captions inside safe zones, mix audio (`-14 LUFS`, `-18dB` ducking), render to `out/`, and run `qc_check.py`.
+- If **Post-Export SEO & Thumbnail** is enabled, output the `youtube-viral-topic-title-seo-growth-engine` **Publishing Pack** (10-Title CTR Generator + #1 Top Title + 3-Word Thumbnail Text + Google Flow Thumbnail Prompt + SEO Description/Tags + 1-to-5 Repurposing Pack).
 
 ---
 
