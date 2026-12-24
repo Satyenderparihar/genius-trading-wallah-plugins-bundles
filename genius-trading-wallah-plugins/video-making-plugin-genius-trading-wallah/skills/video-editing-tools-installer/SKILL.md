@@ -74,6 +74,9 @@ Immediately ask the remaining production parameters via `ask_question` popups (s
    - `(Recommended) Auto SFX (whoosh/pop/thud) + 1.5s Visual Beats`
    - `Minimal SFX Only`
    - `No SFX`
+8. **Post-Export SEO & Thumbnail Popup**:
+   - `(Recommended) Auto-Generate 5 CTR Titles + SEO Tags + Thumbnail Prompt`
+   - `Video Only (Skip SEO & Thumbnail)`
 
 ### Step D: Full Autonomous Execution
 Once Topic, Duration, Language, Aspect Ratio, and Audio Source are selected, lock all parameters and automatically execute:
