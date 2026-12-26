@@ -1,5 +1,5 @@
 {
-  "total": 99,
+  "total": 87,
   "skills": [
     {
       "id": "ai-token-saved-with-headroom",
@@ -696,102 +696,6 @@
       "plugin": "instagram-plugin-genius-trading-wallah",
       "antigem_path": "instagram-plugin-genius-trading-wallah/skills/openreply-instagram-dm.md",
       "path": "instagram-plugin-genius-trading-wallah/skills/openreply-instagram-dm/SKILL.md"
-    },
-    {
-      "id": "accidental-data-loss-prevention",
-      "name": "accidental-data-loss-prevention",
-      "description": "|",
-      "plugin": "token-saved-plugin-genius-trading-wallah",
-      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/accidental-data-loss-prevention.md",
-      "path": "token-saved-plugin-genius-trading-wallah/skills/accidental-data-loss-prevention/SKILL.md"
-    },
-    {
-      "id": "get-shit-done-workflow",
-      "name": "get-shit-done-workflow",
-      "description": "Run spec-driven, phase-based development with context engineering and verification using Get Shit Done (GSD) for AI coding agents.",
-      "plugin": "token-saved-plugin-genius-trading-wallah",
-      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/get-shit-done-workflow.md",
-      "path": "token-saved-plugin-genius-trading-wallah/skills/get-shit-done-workflow/SKILL.md"
-    },
-    {
-      "id": "gravitas-highstakes",
-      "name": "gravitas-highstakes",
-      "description": ">",
-      "plugin": "token-saved-plugin-genius-trading-wallah",
-      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/gravitas-highstakes.md",
-      "path": "token-saved-plugin-genius-trading-wallah/skills/gravitas-highstakes/SKILL.md"
-    },
-    {
-      "id": "gravitas-python",
-      "name": "gravitas-python",
-      "description": ">",
-      "plugin": "token-saved-plugin-genius-trading-wallah",
-      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/gravitas-python.md",
-      "path": "token-saved-plugin-genius-trading-wallah/skills/gravitas-python/SKILL.md"
-    },
-    {
-      "id": "gravitas-typescript",
-      "name": "gravitas-typescript",
-      "description": ">",
-      "plugin": "token-saved-plugin-genius-trading-wallah",
-      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/gravitas-typescript.md",
-      "path": "token-saved-plugin-genius-trading-wallah/skills/gravitas-typescript/SKILL.md"
-    },
-    {
-      "id": "gravitas",
-      "name": "gravitas",
-      "description": ">",
-      "plugin": "token-saved-plugin-genius-trading-wallah",
-      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/gravitas.md",
-      "path": "token-saved-plugin-genius-trading-wallah/skills/gravitas/SKILL.md"
-    },
-    {
-      "id": "headroom-token-saver",
-      "name": "headroom-token-saver",
-      "description": "Locally compress AI agent tool outputs, verbose logs, RAG chunks, files, and conversation history with Headroom to save LLM tokens while preserving errors, paths, and key numbers.",
-      "plugin": "token-saved-plugin-genius-trading-wallah",
-      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/headroom-token-saver.md",
-      "path": "token-saved-plugin-genius-trading-wallah/skills/headroom-token-saver/SKILL.md"
-    },
-    {
-      "id": "managing-python-dependencies",
-      "name": "managing-python-dependencies",
-      "description": "|",
-      "plugin": "token-saved-plugin-genius-trading-wallah",
-      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/managing-python-dependencies.md",
-      "path": "token-saved-plugin-genius-trading-wallah/skills/managing-python-dependencies/SKILL.md"
-    },
-    {
-      "id": "reverse-engineer-anything",
-      "name": "reverse-engineer-anything",
-      "description": "Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA, and build agent environments (AgentEnv bundles) of web applications from a live instance or a capture, and of Linux desktop apps with a task from a request. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis.",
-      "plugin": "token-saved-plugin-genius-trading-wallah",
-      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/reverse-engineer-anything.md",
-      "path": "token-saved-plugin-genius-trading-wallah/skills/reverse-engineer-anything/SKILL.md"
-    },
-    {
-      "id": "review-agent",
-      "name": "review-agent",
-      "description": "Perform a read-only, defect-first review of a specified code change and return every actionable finding. Use when another agent delegates review of uncommitted changes, a base-branch diff, a commit, or custom review instructions.",
-      "plugin": "token-saved-plugin-genius-trading-wallah",
-      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/review-agent.md",
-      "path": "token-saved-plugin-genius-trading-wallah/skills/review-agent/SKILL.md"
-    },
-    {
-      "id": "security-best-practices",
-      "name": "security-best-practices",
-      "description": "Perform language and framework specific security best-practice reviews and suggest improvements. Trigger only when the user explicitly requests security best practices guidance, a security review/report, or secure-by-default coding help. Trigger only for supported languages (python, javascript/typescript, go). Do not trigger for general code review, debugging, or non-security tasks.",
-      "plugin": "token-saved-plugin-genius-trading-wallah",
-      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/security-best-practices.md",
-      "path": "token-saved-plugin-genius-trading-wallah/skills/security-best-practices/SKILL.md"
-    },
-    {
-      "id": "security-threat-model",
-      "name": "security-threat-model",
-      "description": "Repository-grounded threat modeling that enumerates trust boundaries, assets, attacker capabilities, abuse paths, and mitigations, and writes a concise Markdown threat model. Trigger only when the user explicitly asks to threat model a codebase or path, enumerate threats/abuse paths, or perform AppSec threat modeling. Do not trigger for general architecture summaries, code review, or non-security design work.",
-      "plugin": "token-saved-plugin-genius-trading-wallah",
-      "antigem_path": "token-saved-plugin-genius-trading-wallah/skills/security-threat-model.md",
-      "path": "token-saved-plugin-genius-trading-wallah/skills/security-threat-model/SKILL.md"
     }
   ]
 }
