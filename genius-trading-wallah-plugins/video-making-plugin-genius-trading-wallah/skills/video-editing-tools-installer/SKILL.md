@@ -73,9 +73,10 @@ Immediately ask the remaining production parameters via `ask_question` popups (s
   - `9:16 Reels / Shorts (1080x1920)`
   - `16:9 YouTube (1920x1080)`
 - **Audio / Voiceover Source Popup**:
-  - `(Recommended) VoxCPM2` (Free Open-Source 48kHz Voice Cloning - Hindi/30 Langs)
+  - `(Recommended) Colab T4 GPU — VoxCPM2 Studio Pro` (Free Open-Source 48kHz Voice Cloning + Real Emotion, Apache 2.0, Hindi/30 Langs via `colab-mcp`)
+  - `Colab T4 GPU — OmniVoice Fast Long-Form` (Free 24kHz Voice Cloning via `debpalash/VoiceStudio` on `colab-mcp`, CC-BY-NC, best for 5–10+ min)
   - `Edge-TTS` (Free Neural)
-  - `Cartesia Sonic-3` (Cloned Voice)
+  - `Cartesia Sonic-3` (Cloned Voice API)
   - `gTTS` (Simple Hindi)
   - `Custom Recorded Audio` (`assets/voiceover/`)
 - **Silence Removal & Audio Mastering Popup**:
@@ -102,7 +103,7 @@ Immediately ask the remaining production parameters via `ask_question` popups (s
 
 Once Topic, Duration, Language, Aspect Ratio, and Audio Source are selected, lock all parameters and automatically execute:
 - Generate a high-retention, word-timed script tailored to the chosen topic, viral angle, 3s/30s hook, language & exact duration.
-- Run audio/voiceover generation using the selected provider (`edge-tts` / `cartesia` / `gTTS` / custom audio) + `faster-whisper` word-level alignment (`timeline.json`).
+- Run audio/voiceover generation using the selected provider (`Colab T4 VoxCPM2` / `Colab T4 OmniVoice` / `edge-tts` / `cartesia` / `gTTS` / custom audio — see `voiceover-master` for Colab `colab-mcp` workflow & saved voice profile) + `faster-whisper` word-level alignment (`timeline.json`).
 - Build/update Remotion Mode A / Mode B scenes for the chosen aspect ratio, apply captions inside safe zones, mix audio (`-14 LUFS`, `-18dB` ducking), render to `out/`, and run `qc_check.py`.
 - If **Post-Export SEO & Thumbnail** is enabled, output the `youtube-viral-topic-title-seo-growth-engine` **Publishing Pack** (10-Title CTR Generator + #1 Top Title + 3-Word Thumbnail Text + Google Flow Thumbnail Prompt + SEO Description/Tags + 1-to-5 Repurposing Pack).
 
@@ -541,7 +542,7 @@ Users can supply raw reference video links, local asset paths, or detailed struc
       "1. Video Topic & Script: Aapki video script ya main topic kya hai? (Text or file path)",
       "2. Language Preference [Interactive Selection: Hinglish | Hindi | English | Mixed]: Select preferred language",
       "3. Format / Aspect Ratio [Interactive Selection: 16:9 YouTube (1920x1080) | 9:16 Reels/Shorts (1080x1920)]: Select target format",
-      "4. Voiceover Preference [Interactive Selection: Edge TTS | gTTS | Custom Recorded Audio]: Select audio source",
+      "4. Voiceover Preference [Interactive Selection: (Recommended) Colab T4 VoxCPM2 (48kHz Emotion Clone) | Colab T4 OmniVoice (24kHz Fast Clone) | Cartesia Sonic-3 | Edge TTS | gTTS | Custom Recorded Audio]: Select audio source",
       "5. Additional Custom Assets & Style Instructions: Screenshots, logos, B-roll, specific brand colors ya custom CTA keywords (e.g. LINK/AI) provide karna chahte hain?"
     ],
     "auto_start_trigger": "As soon as the user responds with choices, immediately lock settings and execute Stage 0.5 through Stage 8 autonomously."

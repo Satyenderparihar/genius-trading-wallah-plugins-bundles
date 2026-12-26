@@ -393,7 +393,7 @@ Never use copyrighted cartoon characters.
 - Prioritize storytelling, entertainment, emotional connection and smooth 2D animation.
 
 ## Pro-Grade Execution & Quality Standards
-- **Voiceover & Silence Removal**: Use the `voiceover-master` skill (Cartesia `sonic-3` or `edge-tts` fallback) with automatic silence removal (`silenceremove`) and broadcast loudness (`loudnorm=I=-14:TP=-1.5:LRA=11`).
+- **Voiceover & Silence Removal**: Use the `voiceover-master` skill with interactive `ask_question` selection popup (**Colab T4 `VoxCPM2` 48kHz Studio Pro w/ emotion** / **Colab T4 `OmniVoice` 24kHz Fast Long-Form** / Cartesia `sonic-3` / Google AI Studio / `edge-tts` / custom audio), phonetic Devanagari transliteration for Hindi tech terms, automatic silence removal (`silenceremove`), and broadcast loudness (`loudnorm=I=-14:TP=-1.5:LRA=11`). Run `VoxCPM2`/`OmniVoice` only on Colab T4 via `colab-mcp` and disconnect/delete runtime when done.
 - **Audio-Visual Sync**: Always match scene timings and visual cuts to the exact voiceover duration (`silenceremove` + `loudnorm=I=-14:TP=-1.5:LRA=11`).
 - **Devanagari Typography**: On Android/Termux, use `NotoSansDevanagari` with FFmpeg `ass`/`libass` (HarfBuzz-ng) so conjuncts render accurately without boxes.
 - **Visual Polish**: Use soft, unclipped shadows, clean die-cut outlines, and smooth organic camera motion (no harsh jitter).

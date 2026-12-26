@@ -428,7 +428,7 @@
     {
       "id": "voiceover-master",
       "name": "voiceover-master",
-      "description": "Generate high-retention, viral Reels-style Hindi/Hinglish voiceovers using Satyanarayan Verma's Cartesia sonic-3 cloned voice (Studio Punchy & Crazy Viral presets) or free unlimited edge-tts neural fallback.",
+      "description": "Generate high-retention Hindi/Hinglish voiceovers using an interactive selection menu: Google Colab T4 GPU voice cloning (VoxCPM2 48kHz Studio Pro with real emotion / OmniVoice 24kHz Fast Long-Form), Cartesia sonic-3, Google AI Studio, or free unlimited edge-tts fallback.",
       "plugin": "video-editors-plugin-genius-trading-wallah",
       "antigem_path": "video-editors-plugin-genius-trading-wallah/skills/voiceover-master.md",
       "path": "video-editors-plugin-genius-trading-wallah/skills/voiceover-master/SKILL.md"

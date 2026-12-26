@@ -36,6 +36,7 @@ When this skill is triggered, show all **14 video-making skills** immediately in
    - Always prefer interactive selection popups (`ask_question` when available) for Stage 1–3 choices so the user never has to type.
    - Self-heal any OS/font/FFmpeg/multiprocessing differences automatically without blocking the user.
    - For free Hindi/English voiceovers via Google AI Studio, prefer Chrome `browser_mcp` if available (user's signed-in Chrome session) and pick up `.wav` downloads automatically from Chrome's download folder (`D:\Local Drive*\Downloads` or `~/Downloads`), or use `edge-tts`/Cartesia seamlessly.
+   - **Added Colab T4 Voiceover & Cloning Option**: For voiceover generation, offer an interactive `ask_question` popup featuring **Colab T4 GPU — `VoxCPM2` Studio Pro (48 kHz + real emotion, free, Apache 2.0)**, **Colab T4 GPU — `OmniVoice` Fast Long-Form (24 kHz, `debpalash/VoiceStudio`)**, `Cartesia sonic-3`, `Google AI Studio`, `edge-tts`, and custom recorded audio. Reuse `/sdcard/Download/my-voice-profile/` for cloned voice and disconnect/delete the Colab runtime after saving outputs.
    - Run pre-render contact-sheet / stills QC (`read_file`) before final MP4 render so there are zero clipped faces or broken layouts.
 
 ## AntiGem Quality, Audio & Reference Playbooks
@@ -44,7 +45,7 @@ Load on demand via `get_skill_file` (never skip audio mastering or QA gates):
 
 | Reference File | Purpose |
 | :--- | :--- |
-| `references/audio-mastering.md` | Voiceover chain (`Cartesia`/`Google AI Studio`/`edge-tts`/`piper`), key vault, silence removal, word alignment, BGM ducking, SFX, `-14 LUFS` & A/V lock |
+| `references/audio-mastering.md` | Voiceover chain (`Colab VoxCPM2`/`OmniVoice`/`Cartesia`/`Google AI Studio`/`edge-tts`/`piper`), key vault, silence removal, word alignment, BGM ducking, SFX, `-14 LUFS` & A/V lock |
 | `references/qa-gates.md` | Mandatory **12-Gate** pre-export & post-export checklist (`ffprobe`, `ebur128`, Devanagari shaping, `contact_sheet.jpg`) |
 | `references/cross-platform.md` | Android/Termux, Windows, macOS, Linux, low-RAM (`8 GB`) rules & `browser_*` MCP tab hygiene |
 | `references/troubleshooting.md` | Fast error → exact fix lookup (FFmpeg, Hindi fonts, Whisper, `edge-tts`, `yt-dlp`, Remotion) |
