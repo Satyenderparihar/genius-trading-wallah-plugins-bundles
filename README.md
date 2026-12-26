@@ -6,4 +6,4 @@ Auto-synced index (**3 bundle folders**). Any folder added, renamed, or deleted 
 | :-: | :--- | :--- |
 | 1 | `antigem_plugins` | [Browse](antigem_plugins/) |
 | 2 | `genius-trading-wallah-plugins` | [Browse](genius-trading-wallah-plugins/) |
-| 3 | `token-saved-plugin-genius-trading-wallah` | [Browse](token-saved-plugin-genius-trading-wallah/) |
+| 3 | `heavy-plugins` | [Browse](heavy-plugins/) |
